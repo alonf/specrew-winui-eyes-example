@@ -177,3 +177,23 @@ No decisions recorded yet.
 - **Task ID**: (none)
 - **Auth Commit Hash**: 5434c3f9d3c1b211903952138ac3003c6bc538b1
 - **Recorded At**: 2026-06-01T19:36:07Z
+
+## 2026-06-01T21:00:00Z — Routing evidence: speckit.tasks
+
+- **Work Item**: speckit.tasks for feature 001-winui-eyes
+- **Role**: Planner
+- **Requested Agent**: claude
+- **Actual Agent**: copilot
+- **Model**: (platform default)
+- **Status**: fell-back
+- **Fallback Reason**: preferred agent 'claude' is not enabled
+
+## 2026-06-01T21:05:00Z — Routing evidence: speckit.specrew-speckit.after-tasks
+
+- **Work Item**: speckit.specrew-speckit.after-tasks traceability verification for feature 001-winui-eyes
+- **Role**: Reviewer
+- **Requested Agent**: claude
+- **Actual Agent**: copilot
+- **Model**: (platform default)
+- **Status**: fell-back
+- **Fallback Reason**: preferred agent 'claude' is not enabled
