@@ -197,3 +197,45 @@ No decisions recorded yet.
 - **Model**: (platform default)
 - **Status**: fell-back
 - **Fallback Reason**: preferred agent 'claude' is not enabled
+
+## 2026-06-01T20:54:16Z — Boundary enforcement: tasks
+
+- **Feature**: 001-winui-eyes
+- **Boundary Type**: tasks
+- **Current Boundary**: plan
+- **Requested Boundary**: tasks
+- **Enforcement Action**: authorized
+- **Launch Mode**: same-window
+- **Agent Response Snippet**: (none)
+- **Reason**: Human prompt explicitly approved moving from plan to tasks.
+
+## 2026-06-01T21:04:48Z — Boundary enforcement: tasks
+
+- **Feature**: 001-winui-eyes
+- **Boundary Type**: tasks
+- **Current Boundary**: plan
+- **Requested Boundary**: tasks
+- **Enforcement Action**: blocked
+- **Launch Mode**: same-window
+- **Agent Response Snippet**: (none)
+- **Reason**: No persisted authorization matched plan -> tasks.
+
+## 2026-06-01T21:07:37Z — Boundary enforcement: tasks
+
+- **Feature**: 001-winui-eyes
+- **Boundary Type**: tasks
+- **Current Boundary**: plan
+- **Requested Boundary**: tasks
+- **Enforcement Action**: authorized
+- **Launch Mode**: same-window
+- **Agent Response Snippet**: (none)
+- **Reason**: Persisted authorization matched the requested boundary.
+
+## 2026-06-01T21:08:15Z — Boundary sync: tasks
+
+- **Boundary Type**: tasks
+- **Feature Ref**: 001-winui-eyes
+- **Iteration Number**: 001
+- **Task ID**: (none)
+- **Auth Commit Hash**: 69ccc9b8bc512465b6f8c96bb10541d7a91a7d4d
+- **Recorded At**: 2026-06-01T21:08:14Z
