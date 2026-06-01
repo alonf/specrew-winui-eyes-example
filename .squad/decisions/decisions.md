@@ -196,8 +196,74 @@ Authoritative decision log for feature lifecycle governance, approval records, a
 
 ---
 
+### Review Decisions & Verdicts
+
+#### 2026-06-01T23:54:16Z — WinUI Eyes Iteration 001 Review Blocked
+
+**Feature**: 001-winui-eyes  
+**Iteration**: 001  
+**Phase**: Review  
+**Decision**: Review verdict is BLOCKED  
+**Reviewer Authority**: Automation + Manual Code Review  
+**Status**: ❌ BLOCKED  
+
+**Evidence Evaluated**:
+- `dotnet build WinUIEyes.sln` — ✅ PASSED
+- `dotnet test` (Core.Tests) — ✅ PASSED  
+- `dotnet test` (App.IntegrationTests) — ✅ PASSED
+- Runtime wiring inspection (App.xaml.cs, EyesViewModel.cs, DisplayAreaProvider.cs, EyesWindowFactory.cs, PointerPollingService.cs) — ⚠️ GAPS IDENTIFIED
+- `specs/001-winui-eyes/manual-smoke-notes.md` — ❌ BLOCKED
+
+**Quality Lenses Assessed**:
+| Lens | Verdict | Notes |
+| --- | --- | --- |
+| Implemented | Partial | Session coordination, click-to-spawn, close-flow, and core placement math exist, but continuous pointer polling and real multi-display placement are incomplete at runtime. |
+| Enforced | Partial | Session-only scope and no-management-UI scope are respected, but runtime does not enforce live screen detection or application of computed spawn coordinates. |
+| Observable | Blocked | Automated build/tests pass, but interactive smoke is blocked and code review found runtime gaps that would prevent SC-001 and SC-003 from passing. |
+| Documented | Pass | Spec, quickstart, manual smoke checklist, hardening gate, and reviewer closeout artifacts are present and traceable. |
+
+**Blocking Tasks Identified**:
+- **T009**: `DisplayAreaProvider` returns synthetic single `1920x1080` screen instead of enumerating live detected displays
+- **T015**: `PointerPollingService` called only at launch/spawn; continuous polling cadence not implemented
+- **T016**: `EyesViewModel` hardcodes window `(0,0)` and `160x100`; does not use real window position/size
+- **T026**: Integration test exercises stub provider, not real `DisplayAreaProvider`; does not prove live screen sampling
+- **T028**: Spawn flow re-queries provider, but provider returns synthetic single-screen data
+- **T029**: Spawn coordinates computed but never applied to live WinUI window/AppWindow
+- **T035**: Interactive desktop smoke unavailable in CLI environment; must run on interactive Windows desktop after rework
+
+**Gap Ledger**:
+- FR-002/FR-003/SC-001: Continuous desktop-wide pointer tracking not implemented (T015)
+- FR-002/FR-003: Gaze computed from hardcoded window geometry, not real position/size (T016)
+- FR-006/FR-007/SC-003: Synthetic single-screen detection instead of live display enumeration (T009)
+- FR-006/FR-007/SC-003: Computed placement coordinates not applied to live window (T029)
+- SC-001/SC-002/SC-003/SC-004/SC-005: Manual smoke blocked in non-interactive CLI environment (T035)
+
+**Requirement Impact**:
+- FR-001, FR-004, FR-005, FR-008, FR-009, FR-010, FR-011: ✅ Implemented with supporting automated evidence
+- FR-002, FR-003, SC-001: ❌ Blocked by T015 (continuous polling) and T016 (hardcoded geometry)
+- FR-006, FR-007, SC-003: ❌ Blocked by T009 (synthetic screen detection) and T029 (missing coordinate application)
+- SC-002, SC-004, SC-005: ⚠️ Automated evidence positive, but final runtime confirmation part of blocked manual smoke (T035)
+
+**Required Next Actions**:
+1. Return iteration to implementation for T009, T015, T016, T026, T028, T029 rework
+2. Implement continuous pointer polling cadence (T015)
+3. Wire actual window position/size to gaze calculator (T016)
+4. Enumerate live detected displays (T009)
+5. Apply resolved spawn coordinates to live WinUI windows (T029)
+6. Update display-area provider test to use real provider (T026)
+7. Update spawn coordinate integration test with real provider data (T028)
+8. Re-run `dotnet build` and both `dotnet test` commands
+9. Run manual smoke flow on interactive Windows desktop and update `manual-smoke-notes.md` (T035)
+10. Re-run governance validation and reopen review (do not advance to retro or closeout)
+
+**Rationale**: Automated test lanes are green and scaffold/architecture are sound. However, runtime behavior gaps prevent core functionality (continuous pointer tracking, multi-display support, window positioning) from working. Code review identified specific wiring defects that must be repaired before acceptance can proceed. Interactive smoke cannot run in non-interactive CLI environment and is prerequisite for final sign-off.
+
+**Next Boundary**: Implementation repair cycle (return to active implementation)
+
+---
+
 ## Notes
 
-- **Inbox Status**: Processed and merged (3 inbox files consolidated)
-- **Feature State**: specs/001-winui-eyes before-implement gate PASSED; implementation authorization approved; ready for execution
+- **Inbox Status**: Processed and merged (1 inbox file consolidated: reviewer-winui-eyes-review.md)
+- **Feature State**: specs/001-winui-eyes iteration 001 review BLOCKED; implementation required for T009, T015, T016, T026, T028, T029, T035 before re-review
 - **Push Suppression**: No origin remote configured; commits staged locally only
