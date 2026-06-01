@@ -141,3 +141,30 @@ No decisions recorded yet.
 - **Commits**: 1d5db37b5f502e580b10afa1662cfc1658afecdd
 - **Documentation Sync**: Team decision, orchestration, and session logs updated by Scribe. Feature spec steward work documented in agents/spec-steward/history.md cross-reference.
 - **Next Boundary**: plan (when authorized)
+
+## 2026-06-01T19:16:11Z — Boundary sync warning: clarify
+
+- **Boundary Type**: clarify
+- **Latest Recorded Boundary**: clarify
+- **Recorded At**: 2026-06-01T19:16:11Z
+- **Warning**: Expected next boundary 'plan' but received 'clarify'.
+
+## 2026-06-01T19:16:11Z — Boundary sync: clarify
+
+- **Boundary Type**: clarify
+- **Feature Ref**: 001-winui-eyes
+- **Iteration Number**: (none)
+- **Task ID**: (none)
+- **Auth Commit Hash**: 1d5db37b5f502e580b10afa1662cfc1658afecdd
+- **Recorded At**: 2026-06-01T19:16:11Z
+
+## 2026-06-01T19:16:12Z — Boundary enforcement: plan
+
+- **Feature**: 001-winui-eyes
+- **Boundary Type**: plan
+- **Current Boundary**: clarify
+- **Requested Boundary**: plan
+- **Enforcement Action**: authorized
+- **Launch Mode**: same-window
+- **Agent Response Snippet**: (none)
+- **Reason**: Persisted authorization matched the requested boundary.
