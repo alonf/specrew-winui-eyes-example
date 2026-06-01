@@ -15,3 +15,24 @@
 .specrew/.cache/
 .specrew/last-validator-summary.json
 .specrew/active-sessions.yml
+
+# .NET / WinUI outputs
+bin/
+obj/
+packages/
+*.user
+*.suo
+
+# Test and tool outputs
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# OS/editor temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
