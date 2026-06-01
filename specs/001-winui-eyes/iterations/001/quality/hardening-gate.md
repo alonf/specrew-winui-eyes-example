@@ -7,7 +7,7 @@
 **Requested Review Class**: `strongest-available`
 **Effective Review Class**: `strongest-available`
 **Overall Verdict**: `ready`
-**Approval Ref**: `1a48fc86969738f423cfec73643fe871ad74a30f`
+**Approval Ref**: `—`
 **Reviewed By**: Spec Steward
 **Reviewed At**: 2026-06-01T23:54:16.606+03:00
 

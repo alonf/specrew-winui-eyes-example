@@ -2,7 +2,7 @@
 
 **Schema**: v1
 **Spec**: [../../spec.md](../../spec.md)
-**Status**: reviewing
+**Status**: executing
 **Overall Verdict**: ready
 **Capacity**: 19.5/20 story_points
 **Started**: 2026-06-01
@@ -130,7 +130,7 @@ All required before-implement artifacts are present and verified. Implementation
 
 - Iteration plan now has full task decomposition with requirement traceability and effort estimates.
 - Every task row is traceable to at least one FR/SC and assigned to a baseline owner role.
-- Status moved to "reviewing" after implementation completion; "Overall Verdict: ready" continues to reflect before-implement approval history.
+- Status remains "executing" at implementation boundary closeout; review artifacts are intentionally not started in this command.
 - Current plan fits the configured capacity exactly; any added scope should defer from the lowest-priority slices first (US3, then polish work that does not alter requirement coverage).
 - Quality artifacts have been generated and are ready for reviewer validation during the review phase.
 - Implementation is complete for T001-T034. T035 remains blocked pending manual interactive desktop smoke execution outside this CLI environment.
