@@ -263,3 +263,78 @@ No decisions recorded yet.
 - **Launch Mode**: same-window
 - **Agent Response Snippet**: (none)
 - **Reason**: Persisted authorization matched the requested boundary.
+
+## 2026-06-01T21:45:17Z — Boundary enforcement: before-implement
+
+- **Feature**: 001-winui-eyes
+- **Boundary Type**: before-implement
+- **Current Boundary**: tasks
+- **Requested Boundary**: before-implement
+- **Enforcement Action**: authorized
+- **Launch Mode**: same-window
+- **Agent Response Snippet**: (none)
+- **Reason**: Persisted authorization matched the requested boundary.
+
+## 2026-06-01T23:54:16.606+03:00 — Repair escalation activated
+
+- **Decision ID**: escalation-c8d7f67f1891
+- **Type**: escalation
+- **Affected Requirement**: FR-027
+- **Affected Iteration**: specs\001-winui-eyes\iterations\001
+- **Approving Human**: (none)
+- **Recorded At**: 2026-06-01T23:54:16.606+03:00
+- **Next Action**: none
+- **Rationale**: Repair escalation state changed to 'active' for artifact 'quality/hardening-gate.md'.
+
+- **Iteration**: C:\Temp\SpecrewTrials\30beta6\specs\001-winui-eyes\iterations\001
+- **Artifact**: quality/hardening-gate.md
+- **Gate**: before-implement
+- **Status**: active
+- **Owner**: Spec Steward
+- **Tier**: deep
+- **Failure Count**: 2
+- **Locked Out Agents**: Planner
+- **Notes**: Repeated before-implement governance-gate failure on quality/hardening-gate.md; Spec Steward owns artifact repair while Planner is locked out for this repair cycle.
+
+## 2026-06-01T23:54:16.606+03:00 — Repair escalation routing sync
+
+- **Iteration**: C:\Temp\SpecrewTrials\30beta6\specs\001-winui-eyes\iterations\001
+- **Escalation Status**: active
+- **Escalation Artifact**: quality/hardening-gate.md
+- **Escalation Gate**: before-implement
+- **Role**: Spec Steward
+- **Tier**: deep
+- **Applied Model**: gpt-5.4
+- **Override Count**: 1
+
+## 2026-06-01T23:54:16.606+03:00 — Repair escalation resolved
+
+- **Decision ID**: escalation-44d8c58cc103
+- **Type**: escalation
+- **Affected Requirement**: FR-027
+- **Affected Iteration**: specs\001-winui-eyes\iterations\001
+- **Approving Human**: (none)
+- **Recorded At**: 2026-06-01T23:54:16.606+03:00
+- **Next Action**: none
+- **Rationale**: Repair escalation state changed to 'inactive' for artifact '(none)'.
+
+- **Iteration**: C:\Temp\SpecrewTrials\30beta6\specs\001-winui-eyes\iterations\001
+- **Artifact**: (none)
+- **Gate**: (none)
+- **Status**: inactive
+- **Owner**: (none)
+- **Tier**: efficiency
+- **Failure Count**: 0
+- **Locked Out Agents**: (none)
+- **Notes**: Resolved after quality/hardening-gate.md was repaired and governance validation passed for iteration 001.
+
+## 2026-06-01T23:54:16.606+03:00 — Repair escalation routing sync
+
+- **Iteration**: C:\Temp\SpecrewTrials\30beta6\specs\001-winui-eyes\iterations\001
+- **Escalation Status**: inactive
+- **Escalation Artifact**: (none)
+- **Escalation Gate**: (none)
+- **Role**: (none)
+- **Tier**: efficiency
+- **Applied Model**: (none)
+- **Override Count**: 0

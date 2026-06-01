@@ -16,7 +16,16 @@
       "sourceIteration": null,
       "sourceArtifact": null,
       "sourceGate": null,
-      "updatedAt": null
+      "updatedAt": "2026-06-01T23:54:16.606+03:00"
     }
+  },
+  "reviewerRegressionState": {
+    "status": "inactive",
+    "feature": null,
+    "currentReviewerClass": null,
+    "currentReviewerOwner": null,
+    "lockoutChainLength": 0,
+    "capActive": false,
+    "updatedAt": "2026-06-01T23:54:16.606+03:00"
   }
 }
