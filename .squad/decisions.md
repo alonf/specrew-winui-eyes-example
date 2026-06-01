@@ -128,3 +128,16 @@ No decisions recorded yet.
 - **Task ID**: (none)
 - **Auth Commit Hash**: 25aec0ad109479fe2603978c321a0dcda23e8faf
 - **Recorded At**: 2026-06-01T19:04:23Z
+
+## 2026-06-01T21:43:24Z — Orchestration: WinUI Eyes Feature Clarification Completed
+
+- **Agent Role**: spec-steward (speckit-clarify)
+- **Feature Ref**: 001-winui-eyes
+- **Boundary Phase**: clarify (completed)
+- **Outcome**: Clarification artifacts integrated into spec and boundary sync recorded
+- **Produced Artifacts**:
+  - `specs/001-winui-eyes/spec.md` — Updated feature specification with clarification defaults integrated
+  - Clarifications section extended with Q&A session covering window-closing behavior, pointer tracking, multi-screen support, random placement
+- **Commits**: 1d5db37b5f502e580b10afa1662cfc1658afecdd
+- **Documentation Sync**: Team decision, orchestration, and session logs updated by Scribe. Feature spec steward work documented in agents/spec-steward/history.md cross-reference.
+- **Next Boundary**: plan (when authorized)
