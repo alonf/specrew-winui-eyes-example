@@ -3,7 +3,7 @@
 **Schema**: v1
 **Last Completed Task**: T035
 **Tasks Remaining**: (none)
-**In Progress**: Review-signoff accepted (2026-06-02); awaiting retro
+**In Progress**: (none — iteration complete; retro done, closing out)
 **Baseline Ref**: 1a48fc86969738f423cfec73643fe871ad74a30f
 **Updated**: 2026-06-02
 
