@@ -129,7 +129,7 @@
 - [X] T032 [P] Update verification commands and deferred-scope guardrails in specs/001-winui-eyes/quickstart.md
 - [X] T033 Run solution build and xUnit validation from WinUIEyes.sln and tests/WinUIEyes.Core.Tests/WinUIEyes.Core.Tests.csproj
 - [X] T034 Run MSTest windowing-seam validation from tests/WinUIEyes.App.IntegrationTests/WinUIEyes.App.IntegrationTests.csproj and reconcile failures in src/WinUIEyes.App/App.xaml.cs and src/WinUIEyes.App/Windows/EyesWindowFactory.cs
-- [ ] T035 Execute the manual desktop smoke flow from specs/001-winui-eyes/quickstart.md and capture outcomes in specs/001-winui-eyes/manual-smoke-notes.md
+- [X] T035 Execute the manual desktop smoke flow from specs/001-winui-eyes/quickstart.md and capture outcomes in specs/001-winui-eyes/manual-smoke-notes.md
 
 ---
 

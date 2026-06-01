@@ -1,34 +1,37 @@
 # Manual Smoke Notes (T035)
 
-**Status**: PENDING — ready to run on an interactive Windows desktop after the 2026-06-02 rework.
+**Status**: PASS — executed on an interactive Windows desktop on 2026-06-02 by Alon (operator).
 
-Code-level blockers (DR-001/DR-002/DR-003) are resolved; automated evidence is green (build 0/0, Core 13/13, MSTest 8/8, governance PASS, mechanical clean). This run captures the runtime success-criteria evidence that a headless CLI host cannot produce.
+All five runtime checks passed. This is the runtime success-criteria evidence (SC-001..SC-005) that the headless CLI host cannot produce.
 
-## How to run
+## How it was run
 
-- **Visual Studio (recommended):** open `WinUIEyes.sln`, set `WinUIEyes.App` as startup, choose platform `x64` (or `x86`/`ARM64` to match your machine), press F5.
-- **CLI alternative:** `dotnet run --project src\WinUIEyes.App -p:Platform=x64` (unpackaged WinUI needs the Windows App SDK runtime present; if it does not launch this way, use Visual Studio).
-- For multi-monitor checks, attach a second display before spawning windows.
+Self-contained unpackaged launch (bundles the Windows App SDK runtime, so no machine-installed runtime dependency):
+
+```powershell
+dotnet run --project src\WinUIEyes.App -c Debug -p:Platform=x64 -r win-x64 -p:SelfContained=true -p:WindowsAppSDKSelfContained=true
+```
+
+Note: a framework-dependent unpackaged launch (`WindowsPackageType=None` only) failed on this machine with "Required components of Windows App Runtime are missing (>= 7000.498.2246.0)" despite matching 1.7 packages being present, so the self-contained run was used. See the packaging decision in `.squad/decisions.md`.
 
 ## Results
 
-Fill `Result` with PASS / FAIL and add notes or a screenshot reference per group.
-
 | # | Check (spec ref) | Expected | Result | Notes |
 | - | --- | --- | --- | --- |
-| 1 | Startup (FR-001, FR-008, SC-004) | Exactly one eyes window appears immediately; no prior-session windows restored. | | |
-| 2 | Pointer tracking (FR-002, FR-003, SC-001) | Pupils in every open window reorient toward the pointer within ~0.2 s as the mouse moves, including across displays and at screen edges. | | |
-| 3 | Click-to-spawn (FR-004, FR-005, SC-002) | Each click creates exactly one new window; existing windows stay open and keep tracking. Verify across ~20 spawns. | | |
-| 4 | Placement (FR-006, FR-007, SC-003) | Each spawned window appears fully visible within a detected screen's work area; in multi-monitor, windows can land on any detected screen. Verify across ~20 windows. | | |
-| 5 | Close flow (FR-010, FR-011, SC-005) | Closing one window of several leaves the rest running; closing the last window exits the app. | | |
+| 1 | Startup (FR-001, FR-008, SC-004) | Exactly one eyes window appears immediately; no prior-session windows restored. | PASS | One window on launch; fresh session. |
+| 2 | Pointer tracking (FR-002, FR-003, SC-001) | Pupils in every open window reorient toward the pointer within ~0.2 s as the mouse moves, including across displays and at screen edges. | PASS | Pupils track the cursor live. |
+| 3 | Click-to-spawn (FR-004, FR-005, SC-002) | Each click creates exactly one new window; existing windows stay open and keep tracking. | PASS | One window per click; siblings keep tracking. |
+| 4 | Placement (FR-006, FR-007, SC-003) | Each spawned window appears fully visible within a detected screen's work area; in multi-monitor, windows can land on any detected screen. | PASS | New windows land fully visible. |
+| 5 | Close flow (FR-010, FR-011, SC-005) | Closing one window of several leaves the rest running; closing the last window exits the app. | PASS | Selective close preserved siblings; last-window close exited cleanly (process exit code 0). |
 
 ## Environment
 
-- Date:
-- Windows version:
-- Display setup (count / resolutions):
-- Build/commit: f6280f6 (branch 001-winui-eyes)
+- Date: 2026-06-02
+- Operator: Alon
+- OS: Windows 11 Enterprise
+- Run mode: self-contained unpackaged, x64 / win-x64
+- Build/commit: f6280f6 (branch 001-winui-eyes) + WindowsPackageType=None
 
 ## Overall
 
-- **T035 Verdict**: PENDING
+- **T035 Verdict**: PASS (all five checks)

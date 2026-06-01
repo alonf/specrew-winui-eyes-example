@@ -38,10 +38,11 @@ tests/WinUIEyes.App.IntegrationTests/
    ```powershell
    dotnet test tests/WinUIEyes.App.IntegrationTests/WinUIEyes.App.IntegrationTests.csproj
    ```
-5. Launch the desktop app from `src/WinUIEyes.App`.
+5. Launch the desktop app from `src/WinUIEyes.App`. The app is unpackaged (`WindowsPackageType=None`); run it **self-contained** so it carries the Windows App SDK runtime (this is the verified launch recipe used for the T035 smoke):
    ```powershell
-   dotnet run --project src/WinUIEyes.App
+   dotnet run --project src\WinUIEyes.App -c Debug -p:Platform=x64 -r win-x64 -p:SelfContained=true -p:WindowsAppSDKSelfContained=true
    ```
+   A framework-dependent launch (without the self-contained flags) requires a matching Windows App Runtime 1.7 to resolve at startup and can fail on machines where the unpackaged bootstrap cannot find it.
 
 ## Manual Verification Checklist
 

@@ -5,8 +5,8 @@
 ## Summary
 
 **Total drift events**: 4
-**Resolution rate**: 75% (3/4 resolved)
-**Specification drift**: Code-level review blockers resolved via rework; one runtime-evidence blocker (T035 manual smoke) remains, pending an interactive Windows desktop.
+**Resolution rate**: 100% (4/4 resolved)
+**Specification drift**: All review blockers resolved — three code-level drifts via the 2026-06-02 rework, and the runtime-evidence blocker (T035 manual smoke) via a passing desktop run on 2026-06-02.
 
 ## Events
 
@@ -66,11 +66,12 @@
 - **Requirement Citation**: SC-001 through SC-005 require visible runtime confirmation for pointer latency, spawn counting, multi-screen visibility, fresh-session startup, and close-flow behavior.
 - **Resolution Path**: human-decision
 - **Resolution Detail**: Run the quickstart smoke flow on an interactive Windows desktop and replace the blocked placeholder in `manual-smoke-notes.md` with actual results before review resumes. The code-level blockers (DR-001/DR-002/DR-003) are now resolved, so the smoke run is unblocked from a code standpoint.
-- **Status**: open
-- **Notes**: This is the sole remaining blocker. It is a human action requiring an interactive Windows desktop; it cannot run in the headless CLI host.
+- **Status**: resolved
+- **Resolved At**: 2026-06-02
+- **Resolution Evidence**: Manual desktop smoke executed on Windows 11 (self-contained unpackaged x64 run); all five checks PASS (startup, live pointer tracking, click-to-spawn, fully-visible placement, selective/last-window close). Recorded in `specs/001-winui-eyes/manual-smoke-notes.md`. Surfaced a packaging gap (unpackaged framework-dependent launch failed → ran self-contained), recorded as a decision in `.squad/decisions.md`.
 
 ## Notes
 
 - Batch review found concrete requirement drift (DR-001..DR-004) at the first review.
-- Rework on 2026-06-02 resolved the three code-level drifts (DR-001/DR-002/DR-003) with automated evidence; DR-004 remains open as a human-run manual smoke on a real desktop.
-- No further task handoff beyond the manual smoke is valid until DR-004 is closed or explicitly deferred with approval.
+- Rework on 2026-06-02 resolved the three code-level drifts (DR-001/DR-002/DR-003) with automated evidence.
+- DR-004 resolved 2026-06-02 by a passing manual desktop smoke (all five checks). All drift is now resolved; the iteration is review-accepted and ready for retro.

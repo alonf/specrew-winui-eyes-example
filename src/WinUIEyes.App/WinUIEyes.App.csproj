@@ -4,6 +4,9 @@
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
+    <!-- Run unpackaged so the app launches via `dotnet run` / F5 for dev + the T035 smoke.
+         Uses the Windows App SDK unpackaged bootstrap (auto-initializer). -->
+    <WindowsPackageType>None</WindowsPackageType>
     <Platforms>x86;x64;ARM64</Platforms>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>

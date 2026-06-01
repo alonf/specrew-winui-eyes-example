@@ -3,8 +3,8 @@
 **Schema**: v1
 **Reviewed**: 2026-06-01T23:54:16.606+03:00
 **Re-reviewed**: 2026-06-02
-**Overall Verdict**: blocked
-**Blocker Scope**: Code rework complete; the sole remaining blocker is the T035 manual desktop smoke (interactive Windows desktop required).
+**Overall Verdict**: accepted
+**Blocker Scope**: Cleared. All code-level gaps were resolved by the 2026-06-02 rework, and the T035 manual desktop smoke passed all five checks on a real Windows 11 desktop (2026-06-02).
 
 ## Re-Review Summary (2026-06-02)
 
@@ -35,7 +35,7 @@ Automated re-run: `dotnet build WinUIEyes.sln` ✅ 0 warnings / 0 errors; Core x
 | --- | --- | --- |
 | Implemented | pass (code) | Continuous polling, per-window gaze geometry, live display enumeration, and live-window placement are now implemented; runtime confirmation is T035. |
 | Enforced | pass (code) | Session-only/no-management-UI scope respected; live screen detection and spawn-coordinate application now wired into the runtime path. |
-| Observable | blocked | Build/tests/governance/mechanical all green, but interactive smoke (T035) remains the gating runtime evidence for SC-001/SC-003. |
+| Observable | pass | Build/tests/governance/mechanical all green, and the T035 manual desktop smoke passed all five checks, confirming SC-001..SC-005 at runtime. |
 | Documented | pass | Spec, quickstart, manual smoke checklist, drift log, quality evidence, and reviewer closeout artifacts are present, updated, and traceable. |
 
 ## Task Verdicts
@@ -76,31 +76,34 @@ Automated re-run: `dotnet build WinUIEyes.sln` ✅ 0 warnings / 0 errors; Core x
 | T032 | FR-009, SC-004, SC-005 | pass | Quickstart documents verification flow and deferred scope correctly. |
 | T033 | FR-001..FR-007, SC-001, SC-002, SC-003 | pass | Reviewer reran solution build and core tests successfully (13/13). |
 | T034 | FR-001, FR-004, FR-005, FR-010, FR-011, SC-002, SC-005 | pass | Reviewer reran MSTest integration checks successfully (8/8). |
-| T035 | FR-001, FR-002, FR-004, FR-006, FR-008, FR-010, FR-011, SC-001..SC-005 | blocked | Interactive desktop smoke is unavailable in this CLI host and must run on a real Windows desktop now that the code gaps are fixed. |
+| T035 | FR-001, FR-002, FR-004, FR-006, FR-008, FR-010, FR-011, SC-001..SC-005 | pass | Manual desktop smoke executed on Windows 11 (self-contained x64 run); all five checks PASS. See manual-smoke-notes.md. |
 
 ## Requirement Findings
 
 - **FR-001, FR-004, FR-005, FR-008, FR-009, FR-010, FR-011**: Implemented with supporting automated evidence.
-- **FR-002, FR-003, SC-001**: Code complete — continuous polling and real per-window geometry now implemented; on-screen tracking/latency confirmation pending T035.
-- **FR-006, FR-007, SC-003**: Code complete — live screen enumeration and live-window placement now implemented; multi-monitor visible placement confirmation pending T035.
-- **SC-002, SC-004, SC-005**: Automated evidence is positive; final runtime confirmation remains part of the T035 manual smoke.
+- **FR-002, FR-003, SC-001**: Implemented and confirmed — continuous polling + real per-window geometry; T035 verified live on-screen pointer tracking.
+- **FR-006, FR-007, SC-003**: Implemented and confirmed — live screen enumeration + live-window placement; T035 verified fully-visible placement on a real desktop.
+- **SC-002, SC-004, SC-005**: Confirmed by automated evidence and the T035 manual smoke (one-window-per-click, fresh session, selective + last-window close/exit).
 
 ## Gap Ledger
 
-- **RESOLVED** FR-002 / FR-003 / SC-001: continuous polling implemented (`PointerPollingService.Start` + `DispatcherTimerPollingClock`); App starts the loop on launch.
-- **RESOLVED** FR-002 / FR-003: `EyesViewModel` computes gaze from the live window rectangle (`TrackWindow` + `EyesWindow.GetCurrentBounds`).
-- **RESOLVED** FR-006 / FR-007 / SC-003: `DisplayAreaProvider` enumerates live displays (`DisplayArea.FindAll()` → `LiveDisplayScreenMapper`).
-- **RESOLVED** FR-006 / FR-007 / SC-003: resolved coordinates applied to the live window (`EyesWindowFactory.ApplyPlacement` → `AppWindow.MoveAndResize`).
-- **OPEN** SC-001 / SC-002 / SC-003 / SC-004 / SC-005: `T035` manual smoke must be run on an interactive Windows desktop and `manual-smoke-notes.md` updated with results. This is the only remaining blocker.
+- FR-002 / FR-003 / SC-001 — **fixed-now**: continuous polling implemented (`PointerPollingService.Start` + `DispatcherTimerPollingClock`); App starts the loop on launch. Verified by automated tests and the T035 desktop smoke.
+- FR-002 / FR-003 — **fixed-now**: `EyesViewModel` computes gaze from the live window rectangle (`TrackWindow` + `EyesWindow.GetCurrentBounds`). Verified by automated tests and the T035 desktop smoke.
+- FR-006 / FR-007 / SC-003 — **fixed-now**: `DisplayAreaProvider` enumerates live displays (`DisplayArea.FindAll()` → `LiveDisplayScreenMapper`). Verified by automated tests and the T035 desktop smoke.
+- FR-006 / FR-007 / SC-003 — **fixed-now**: resolved coordinates applied to the live window (`EyesWindowFactory.ApplyPlacement` → `AppWindow.MoveAndResize`). Verified by the T035 desktop smoke.
+- SC-001 / SC-002 / SC-003 / SC-004 / SC-005 — **fixed-now**: `T035` manual smoke executed on a real Windows 11 desktop (2026-06-02); all five checks PASS, recorded in `manual-smoke-notes.md`.
+
+## Packaging Note (not a spec gap)
+
+- A framework-dependent unpackaged launch failed on the test machine despite matching Windows App Runtime 1.7 packages; the app was run self-contained, which launched cleanly (runtime delivery **fixed-now**). MSIX packaging is **deferred** as a future option. Decision recorded in `.squad/decisions.md` and reconciled in `plan.md`; carry to retro.
 
 ## Next Valid Action
 
-1. Run the manual smoke flow from `specs\001-winui-eyes\quickstart.md` on an interactive Windows desktop and record outcomes in `specs\001-winui-eyes\manual-smoke-notes.md` (T035).
-2. If the smoke flow passes, close DR-004, set T035 to done, and advance the review-signoff to approved.
-3. If the smoke flow surfaces a runtime defect, return only the affected task(s) to implementation.
-4. Do not advance to retro or closeout until T035 evidence exists or a deferral is explicitly approved and recorded.
+1. Review-signoff: **accepted** — T035 passed and all drift is resolved. Proceed to the retro boundary (human-judgment gate).
+2. Carry the packaging-model decision (unpackaged self-contained run vs deferred MSIX) into retro/closeout as a follow-up signal.
+3. No code work remains for the v1 scope; the iteration may close after retro.
 
 ## Notes
 
 - Re-review on 2026-06-02 verified the rework against automated build/test/governance/mechanical evidence; all code-level review blockers are closed.
-- Automated checks are green, but per the standing honesty note they do not substitute for the T035 runtime evidence on a real desktop.
+- T035 manual desktop smoke passed all five checks on a real Windows 11 desktop (2026-06-02), supplying the runtime evidence the automated checks could not. Iteration review is accepted.

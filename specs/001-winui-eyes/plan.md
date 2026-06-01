@@ -33,7 +33,7 @@ Build a Windows desktop toy as a packaged WinUI 3 / Windows App SDK application 
 - Windows desktop implementation is acceptable and aligned with the feature name plus clarified scope.
 - Random placement guarantees full visibility on a detected screen, not collision avoidance between sibling eyes windows.
 - Re-sampling detected displays on each spawn is sufficient for v1; already-open windows remain where they are unless the user closes them.
-- Packaging is the release target, while local development may temporarily run from Visual Studio / `dotnet` tooling before MSIX packaging is finalized.
+- v1 run model (decided 2026-06-02 during the T035 smoke): the app runs **unpackaged** (`WindowsPackageType=None`) and is launched **self-contained** (bundling the Windows App SDK runtime) for a dependency-free run; a framework-dependent unpackaged launch failed to resolve the runtime on the test machine. MSIX packaging remains a deferred future option, not a v1 release blocker. See `.squad/decisions.md`.
 
 ## Constitution Check
 

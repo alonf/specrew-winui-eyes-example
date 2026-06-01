@@ -74,7 +74,7 @@
 | T032 | Update verification commands and deferred-scope guardrails | FR-009, SC-004, SC-005 | Polish | 0.5 | Implementer | `specs/001-winui-eyes/quickstart.md` | done | copilot | copilot | pass |
 | T033 | Run solution build and xUnit validation | FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, SC-001, SC-002, SC-003 | Polish | 0.5 | Implementer | `WinUIEyes.sln`, `tests/WinUIEyes.Core.Tests/**` | done | copilot | copilot | pass |
 | T034 | Run MSTest windowing-seam validation and reconcile failures | FR-001, FR-004, FR-005, FR-010, FR-011, SC-002, SC-005 | Polish | 0.5 | Implementer | `tests/WinUIEyes.App.IntegrationTests/**`, `src/WinUIEyes.App/**` | done | copilot | copilot | pass |
-| T035 | Execute the manual desktop smoke flow and capture outcomes | FR-001, FR-002, FR-004, FR-006, FR-008, FR-010, FR-011, SC-001, SC-002, SC-003, SC-004, SC-005 | Polish | 0.5 | Implementer | `specs/001-winui-eyes/quickstart.md`, `specs/001-winui-eyes/manual-smoke-notes.md` | blocked | copilot | copilot | blocked |
+| T035 | Execute the manual desktop smoke flow and capture outcomes | FR-001, FR-002, FR-004, FR-006, FR-008, FR-010, FR-011, SC-001, SC-002, SC-003, SC-004, SC-005 | Polish | 0.5 | Implementer | `specs/001-winui-eyes/quickstart.md`, `specs/001-winui-eyes/manual-smoke-notes.md` | done | copilot | human | pass |
 
 ## Effort Model
 
@@ -124,14 +124,14 @@ All required before-implement artifacts are present and verified. Implementation
 - Requirement scope: FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011
 - User stories represented in current scope: US1 (pointer tracking/session-only startup), US2 (click-to-spawn and selective close), US3 (random visible multi-screen placement)
 - Detailed planning is populated in the task table with per-task requirement refs, owner, effort, status, and agent routing.
-- Completed effort totals 20.0/20 story_points. The six previously needs-rework tasks (T009, T015, T016, T026, T028, T029) were reworked on 2026-06-02 and are done with automated evidence; only T035 (0.5) remains blocked pending manual desktop execution.
+- All tasks T001-T035 are done. The six previously needs-rework tasks (T009, T015, T016, T026, T028, T029) were reworked on 2026-06-02 with automated evidence, and T035 passed via the manual desktop smoke the same day. Review-signoff is accepted.
 
 ## Notes
 
 - Iteration plan now has full task decomposition with requirement traceability and effort estimates.
 - Every task row is traceable to at least one FR/SC and assigned to a baseline owner role.
-- Status is "reviewing". The first review found blocking runtime gaps in T009, T015, T016, T026, T028, T029, and T035; the 2026-06-02 rework resolved the six code-level gaps (build/tests/governance/mechanical all green) and re-review narrowed the blocker to T035 manual desktop smoke only.
+- Status is "reviewing" with review-signoff **accepted** (2026-06-02). The first review found blocking runtime gaps in T009, T015, T016, T026, T028, T029, and T035; the 2026-06-02 rework resolved the six code-level gaps (build/tests/governance/mechanical all green) and the T035 manual desktop smoke then passed all five checks on a real Windows 11 desktop, clearing the last blocker. Next gate: retro.
 - Current plan fits the configured capacity exactly; any added scope should defer from the lowest-priority slices first (US3, then polish work that does not alter requirement coverage).
 - Quality artifacts have been generated and are ready for reviewer validation during the review phase.
-- Implementation is complete for T001-T034, including the 2026-06-02 rework of T009/T015/T016/T026/T028/T029. T035 remains blocked pending manual interactive desktop smoke execution outside this CLI environment.
+- Implementation is complete for T001-T035, including the 2026-06-02 rework of T009/T015/T016/T026/T028/T029 and the passing T035 manual desktop smoke. A packaging gap surfaced during T035 (unpackaged framework-dependent launch failed on the test machine; ran self-contained) — recorded as a decision and reconciled in plan.md.
 - Re-validation evidence (2026-06-02): `dotnet build WinUIEyes.sln` 0/0; Core xUnit 13/13; App MSTest 8/8; `validate-governance.ps1` PASS; mechanical checks no findings.

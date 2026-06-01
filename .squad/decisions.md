@@ -450,3 +450,25 @@ No decisions recorded yet.
 - **Evidence**: `dotnet build` 0/0; Core xUnit 13/13; App MSTest 8/8; `validate-governance.ps1` PASS; mechanical checks no findings.
 - **Boundary Status**: Iteration remains in review (blocked) pending T035; awaiting human review-signoff.
 - **Honesty Note**: Live WinUI runtime behavior (real multi-monitor enumeration, on-screen continuous tracking, SC-001 latency, live-window placement) is code-complete but only confirmable by T035 on a real desktop; headless green does not substitute.
+
+## 2026-06-02 — T035 manual desktop smoke: PASS
+
+- **Feature Ref**: 001-winui-eyes
+- **Boundary Phase**: review (T035 runtime evidence)
+- **Approving Human**: Alon (operator ran the smoke and reported "all pass")
+- **Outcome**: All five runtime checks PASS on a real Windows 11 desktop — startup (one fresh window), live pointer tracking, exactly-one-per-click spawn with siblings still tracking, fully-visible placement, selective close + clean last-window exit (process exit code 0).
+- **Evidence**: `specs/001-winui-eyes/manual-smoke-notes.md`.
+- **Result**: DR-004 resolved; T035 done; review-signoff accepted. Iteration ready for retro.
+
+## 2026-06-02 — Decision: v1 packaging/run model (unpackaged self-contained)
+
+- **Decision ID**: decision-packaging-001
+- **Type**: architecture/packaging
+- **Affected Requirement**: FR-001 (app must launch), and runtime delivery of all FRs/SCs
+- **Affected Iteration**: specs/001-winui-eyes/iterations/001
+- **Approving Human**: Alon (authorized via the "run it" + all-pass closeout path)
+- **Recorded At**: 2026-06-02
+- **Context**: The app originally set `EnableMsixTooling=true` with no `WindowsPackageType`, so the bare exe could not activate WinUI under `dotnet run` (REGDB_E_CLASSNOTREG). Adding `WindowsPackageType=None` enabled an unpackaged launch, but a framework-dependent unpackaged run still failed on the test machine with "Windows App Runtime missing (>= 7000.498.2246.0)" despite matching 1.7 packages being installed (likely a DDLM/bootstrap-resolution gap). A **self-contained** run (bundled Windows App SDK runtime) launched cleanly and passed T035.
+- **Decision**: For v1, the app runs **unpackaged** (`WindowsPackageType=None`, committed) and is launched **self-contained** for a dependency-free run (launch recipe documented in `quickstart.md`). `SelfContained`/`RuntimeIdentifier` are kept as launch-time flags rather than baked into the project so the platform-agnostic `dotnet build WinUIEyes.sln` stays green.
+- **Deferred**: MSIX packaging (the original "release target") is deferred as a future option; it is not a v1 release blocker. Revisit if/when distribution requires it.
+- **Next Action**: Carry into retro as a signal; reconciled in `plan.md` Notable Assumptions.
