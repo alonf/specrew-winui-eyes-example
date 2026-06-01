@@ -16,6 +16,13 @@
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
   </ItemGroup>
 
+  <!--
+    This suite references only WinUIEyes.Core. Referencing the WinUIEyes.App WinUI project pulls in
+    MSIX PRI generation tooling (MrtCore.PriGen) that cannot load in a headless `dotnet test` host,
+    so the live WinUI adapters (DisplayArea.FindAll enumeration, AppWindow positioning) are verified
+    by the manual desktop smoke (T035). This suite exercises the real Core sampling/placement/
+    coordination logic those adapters delegate to.
+  -->
   <ItemGroup>
     <ProjectReference Include="..\..\src\WinUIEyes.Core\WinUIEyes.Core.csproj" />
   </ItemGroup>

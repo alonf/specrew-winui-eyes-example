@@ -135,9 +135,12 @@ The following dimensions were explicitly deemed not-applicable during planning:
 
 This iteration is ready to proceed to implementation. All required quality-lens evidence is documented, mechanical-findings will be captured post-implementation, and verification evidence is planned.
 
-## Post-Implementation Evidence Snapshot (2026-06-02)
+## Post-Implementation Evidence Snapshot (2026-06-02, after rework)
 
-- `dotnet build WinUIEyes.sln` ✅ succeeded.
-- `dotnet test tests/WinUIEyes.Core.Tests/WinUIEyes.Core.Tests.csproj --no-build` ✅ 5/5 passed.
-- `dotnet test tests/WinUIEyes.App.IntegrationTests/WinUIEyes.App.IntegrationTests.csproj --no-build` ✅ 5/5 passed.
-- Manual desktop smoke remains pending in interactive reviewer environment; see `specs/001-winui-eyes/manual-smoke-notes.md`.
+- `dotnet build WinUIEyes.sln` ✅ 0 warnings / 0 errors.
+- `dotnet test tests/WinUIEyes.Core.Tests/WinUIEyes.Core.Tests.csproj` ✅ 13/13 passed (added continuous-polling cadence, display-mapper, and sampling→placement coverage).
+- `dotnet test tests/WinUIEyes.App.IntegrationTests/WinUIEyes.App.IntegrationTests.csproj` ✅ 8/8 passed (real-mapping sampling + refresh-per-layout placement, replacing the prior stub).
+- `validate-governance.ps1 -ProjectPath .` ✅ PASS (iteration 001; 6 pre-existing soft handoff-block warnings only).
+- `run-mechanical-checks.ps1` ✅ no findings (dead-field / anti-pattern / test-integrity) on the reworked code.
+- Rework closed the three code-level drifts (DR-001/DR-002/DR-003). The live WinUI paths (`DisplayArea.FindAll()` enumeration, `AppWindow` positioning, on-screen continuous tracking, SC-001 latency) are not executable in a headless host; they remain code-complete pending T035.
+- Manual desktop smoke (T035 / DR-004) remains the sole open item; see `specs/001-winui-eyes/manual-smoke-notes.md`.

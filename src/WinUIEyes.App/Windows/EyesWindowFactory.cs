@@ -1,3 +1,4 @@
+using Windows.Graphics;
 using WinUIEyes.Core.Coordination;
 using WinUIEyes.Core.Models;
 using WinUIEyes.Core.Services;
@@ -18,6 +19,9 @@ public sealed class EyesWindowFactory
         IDisplayAreaProvider displayAreaProvider)
     {
         ArgumentNullException.ThrowIfNull(coordinator);
+        ArgumentNullException.ThrowIfNull(windowPlacementService);
+        ArgumentNullException.ThrowIfNull(displayAreaProvider);
+
         _windowPlacementService = windowPlacementService;
         _displayAreaProvider = displayAreaProvider;
     }
@@ -35,6 +39,10 @@ public sealed class EyesWindowFactory
 
     public EyesWindowModel CreateSpawnedWindow(SpawnRequest request)
     {
+        ArgumentNullException.ThrowIfNull(request);
+
+        // Re-sample the currently detected displays on every spawn so placement reflects the live
+        // monitor layout, including topology changes while the app runs (FR-006/FR-007).
         var detectedScreens = _displayAreaProvider.GetDetectedScreens();
         var placement = _windowPlacementService.ResolvePlacement(
             detectedScreens,
@@ -47,5 +55,27 @@ public sealed class EyesWindowFactory
             Size: new SizeInt(DefaultWidth, DefaultHeight),
             SpawnOrigin: SpawnOrigin.WindowClick,
             SpawnedByWindowId: request.RequestedByWindowId);
+    }
+
+    /// <summary>
+    /// Applies a window model's resolved coordinates to the live AppWindow so the window actually
+    /// appears at the computed fully-visible position rather than the OS default (FR-006/FR-007/SC-003).
+    /// </summary>
+    public void ApplyPlacement(EyesWindow window, EyesWindowModel model)
+    {
+        ArgumentNullException.ThrowIfNull(window);
+        ArgumentNullException.ThrowIfNull(model);
+
+        var appWindow = window.AppWindow;
+        if (appWindow is null)
+        {
+            return;
+        }
+
+        appWindow.MoveAndResize(new RectInt32(
+            model.Position.X,
+            model.Position.Y,
+            model.Size.Width,
+            model.Size.Height));
     }
 }

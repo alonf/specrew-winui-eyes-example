@@ -1,50 +1,11 @@
 {
-  "$schema": "https://specrew.dev/schemas/mechanical-findings.v1.json",
-  "iteration": "001",
-  "feature": "001-winui-eyes",
-  "recorded_at": "2026-06-01T23:54:16.606+03:00",
-  "findings": {
-    "dead-field": {
-      "status": "deferred-to-implement",
-      "count": 0,
-      "rationale": "Mechanical checks for unused view state, abandoned fields, and decorative DTOs cannot be performed before code is written. These findings will be recorded post-implementation by automated analyzers and manual code review.",
-      "check_command": "dotnet build WinUIEyes.sln && <static-analysis-tools>",
-      "schedule": "post-implementation review phase"
-    },
-    "anti-pattern": {
-      "status": "deferred-to-implement",
-      "count": 0,
-      "rationale": "Code-behind accumulation, hidden singleton state, and monitor math duplicated across views will be checked post-implementation. The design explicitly separates core logic from WinUI views, so violations should be rare, but automated checks will verify.",
-      "check_command": "dotnet build WinUIEyes.sln && <pattern-analysis>",
-      "schedule": "post-implementation review phase",
-      "expected_findings": [
-        "No code-behind bloat (views should remain thin presentation shells)",
-        "No hidden singleton state in app-level services",
-        "No gaze-math duplication between core library and view models"
-      ]
-    },
-    "test-integrity": {
-      "status": "deferred-to-implement",
-      "count": 0,
-      "rationale": "Test case coverage and assertion strength will be measured after implementation. The planning phase specifies test tasks (T011-T013, T019-T020, T025-T026, T031-T035), and post-implementation verification will confirm coverage aligns with FR/SC requirements.",
-      "check_command": "dotnet test tests/WinUIEyes.Core.Tests/ && dotnet test tests/WinUIEyes.App.IntegrationTests/ && <coverage-report>",
-      "schedule": "post-implementation review phase",
-      "expected_findings": [
-        "Unit test coverage for GazeVectorCalculator edge cases (T011, T014)",
-        "Unit test coverage for pointer polling coordination (T013, T015)",
-        "Integration test coverage for startup/session lifecycle (T012, T018)",
-        "Integration test coverage for click-to-spawn exactly-once semantics (T019-T024)",
-        "Integration test coverage for multi-screen placement bounds (T025-T030)",
-        "Manual evidence for rendered tracking latency and multi-window behavior (T031-T035)"
-      ]
-    }
+  "schemaVersion": "v1",
+  "featureRef": "specs/001-winui-eyes/spec.md",
+  "iterationRef": "specs/001-winui-eyes/iterations/001",
+  "generatedAt": "2026-06-01T23:16:53Z",
+  "generator": {
+    "name": "specrew-mechanical-checks",
+    "version": "0.30.0"
   },
-  "summary": {
-    "total_findings": 0,
-    "resolved_count": 0,
-    "open_count": 0,
-    "defer_count": 3,
-    "verdict": "APPROVED FOR IMPLEMENTATION",
-    "notes": "All mechanical findings are deferred to the post-implementation review phase. The before-implement gate is satisfied because the design, task decomposition, and verification strategy are sound and explicitly documented in quality-evidence.md and hardening-gate.md. Code analysis tools will be executed after implementation is complete."
-  }
+  "findings": []
 }

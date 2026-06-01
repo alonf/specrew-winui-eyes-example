@@ -371,3 +371,82 @@ No decisions recorded yet.
 - **Launch Mode**: same-window
 - **Agent Response Snippet**: (none)
 - **Reason**: Persisted authorization matched the requested boundary.
+
+## 2026-06-01T22:41:21Z — Delegated routing plan
+
+- **Enabled Agents**: claude, copilot
+- **Independent Oversight Active**: True
+- **Roles**:
+  - Implementer | requested=copilot | actual=copilot | model=(platform default) | status=honored | fallback=(none)
+  - Spec Steward | requested=codex | actual=claude | model=claude-sonnet-4.5 | status=fell-back | fallback=preferred agent 'codex' is not enabled
+  - Planner | requested=claude | actual=claude | model=claude-sonnet-4.5 | status=honored | fallback=(none)
+  - Reviewer | requested=claude | actual=claude | model=claude-sonnet-4.5 | status=honored | fallback=(none)
+  - Retro Facilitator | requested=copilot | actual=copilot | model=(platform default) | status=honored | fallback=(none)
+
+## 2026-06-01T22:41:21Z — Routing evidence: Spec Steward
+
+- **Decision ID**: routing-evidence-9789497675f7
+- **Type**: routing-evidence
+- **Affected Requirement**: FR-043
+- **Affected Iteration**: (none)
+- **Approving Human**: (none)
+- **Recorded At**: 2026-06-01T22:41:21Z
+- **Next Action**: none
+- **Rationale**: Delegated lifecycle routing was applied for role 'Spec Steward'.
+
+- **Routing Evidence**: Spec Steward | requested=codex | actual=claude | model=claude-sonnet-4.5 | status=fell-back | fallback=preferred agent 'codex' is not enabled
+
+## 2026-06-01T22:41:21Z — Routing evidence: Planner
+
+- **Decision ID**: routing-evidence-aaea33292259
+- **Type**: routing-evidence
+- **Affected Requirement**: FR-043
+- **Affected Iteration**: (none)
+- **Approving Human**: (none)
+- **Recorded At**: 2026-06-01T22:41:21Z
+- **Next Action**: none
+- **Rationale**: Delegated lifecycle routing was applied for role 'Planner'.
+
+- **Routing Evidence**: Planner | requested=claude | actual=claude | model=claude-sonnet-4.5 | status=honored | fallback=(none)
+
+## 2026-06-01T22:41:21Z — Routing evidence: Reviewer
+
+- **Decision ID**: routing-evidence-eba2120e67da
+- **Type**: routing-evidence
+- **Affected Requirement**: FR-043
+- **Affected Iteration**: (none)
+- **Approving Human**: (none)
+- **Recorded At**: 2026-06-01T22:41:21Z
+- **Next Action**: none
+- **Rationale**: Delegated lifecycle routing was applied for role 'Reviewer'.
+
+- **Routing Evidence**: Reviewer | requested=claude | actual=claude | model=claude-sonnet-4.5 | status=honored | fallback=(none)
+
+## 2026-06-02 — Routing evidence: Implementer rework (iteration 001)
+
+- **Decision ID**: routing-evidence-rework-001
+- **Type**: routing-evidence
+- **Affected Requirement**: FR-002, FR-003, FR-006, FR-007, SC-001, SC-003
+- **Affected Iteration**: specs/001-winui-eyes/iterations/001
+- **Approving Human**: Alon Fliess (verdict: "return to implementation")
+- **Recorded At**: 2026-06-02
+- **Next Action**: Run T035 manual desktop smoke on an interactive Windows desktop.
+- **Rationale**: Crew runtime is `bootstrap_only` / `non-Squad`, so the coordinator executed the implementer rework directly rather than delegating to a separate host process.
+
+- **Routing Evidence**: Implementer (rework T009/T015/T016/T026/T028/T029) | requested=copilot | actual=claude | model=claude-opus-4-8 | status=fell-back | fallback=crew runtime bootstrap_only; coordinator executed implementation directly
+
+## 2026-06-02 — Orchestration: Iteration 001 rework + re-review
+
+- **Agent Role**: implementer + reviewer (coordinator-executed)
+- **Feature Ref**: 001-winui-eyes
+- **Boundary Phase**: implement (rework) -> review (re-review)
+- **Outcome**: Resolved the six code-level review blockers; re-review narrowed the iteration blocker to T035 manual desktop smoke only.
+- **Changes Made**:
+  1. T015 — `IPollingClock` seam + `PointerPollingService.Start/Stop`; UI-thread `DispatcherTimerPollingClock` started on launch (continuous polling).
+  2. T016 — `EyesViewModel` uses live `AppWindow` rectangle via `TrackWindow`; unsubscribes on `Dispose`.
+  3. T009 — `DisplayAreaProvider` enumerates `DisplayArea.FindAll()` mapped through pure `LiveDisplayScreenMapper` with primary fallback.
+  4. T029 — `EyesWindowFactory.ApplyPlacement` -> `AppWindow.MoveAndResize` applies resolved coordinates to the live window.
+  5. T026/T028 — integration tests exercise the real sampling/mapping/placement pipeline (stub removed).
+- **Evidence**: `dotnet build` 0/0; Core xUnit 13/13; App MSTest 8/8; `validate-governance.ps1` PASS; mechanical checks no findings.
+- **Boundary Status**: Iteration remains in review (blocked) pending T035; awaiting human review-signoff.
+- **Honesty Note**: Live WinUI runtime behavior (real multi-monitor enumeration, on-screen continuous tracking, SC-001 latency, live-window placement) is code-complete but only confirmable by T035 on a real desktop; headless green does not substitute.
