@@ -1,12 +1,16 @@
 {
   "version": 1,
   "specrewManagedModelRouting": {
-    "baselineAgentModelOverrides": {},
+    "baselineAgentModelOverrides": {
+      "Spec Steward": "claude-sonnet-4.5",
+      "Planner": "claude-sonnet-4.5",
+      "Reviewer": "claude-sonnet-4.5"
+    },
     "roleAgentFamilies": {
       "Implementer": "copilot",
-      "Spec Steward": "copilot",
-      "Planner": "copilot",
-      "Reviewer": "copilot",
+      "Spec Steward": "claude",
+      "Planner": "claude",
+      "Reviewer": "claude",
       "Retro Facilitator": "copilot"
     },
     "activeEscalation": {
@@ -16,7 +20,7 @@
       "sourceIteration": null,
       "sourceArtifact": null,
       "sourceGate": null,
-      "updatedAt": "2026-06-01T23:54:16.606+03:00"
+      "updatedAt": null
     }
   },
   "reviewerRegressionState": {
@@ -27,5 +31,10 @@
     "lockoutChainLength": 0,
     "capActive": false,
     "updatedAt": "2026-06-01T23:54:16.606+03:00"
+  },
+  "agentModelOverrides": {
+    "Spec Steward": "claude-sonnet-4.5",
+    "Planner": "claude-sonnet-4.5",
+    "Reviewer": "claude-sonnet-4.5"
   }
 }

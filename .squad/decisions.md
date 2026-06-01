@@ -472,3 +472,19 @@ No decisions recorded yet.
 - **Decision**: For v1, the app runs **unpackaged** (`WindowsPackageType=None`, committed) and is launched **self-contained** for a dependency-free run (launch recipe documented in `quickstart.md`). `SelfContained`/`RuntimeIdentifier` are kept as launch-time flags rather than baked into the project so the platform-agnostic `dotnet build WinUIEyes.sln` stays green.
 - **Deferred**: MSIX packaging (the original "release target") is deferred as a future option; it is not a v1 release blocker. Revisit if/when distribution requires it.
 - **Next Action**: Carry into retro as a signal; reconciled in `plan.md` Notable Assumptions.
+
+## 2026-06-01T23:47:59Z — Boundary sync warning: review-signoff
+
+- **Boundary Type**: review-signoff
+- **Latest Recorded Boundary**: tasks
+- **Recorded At**: 2026-06-01T23:47:59Z
+- **Warning**: Expected next boundary 'before-implement' but received 'review-signoff'.
+
+## 2026-06-01T23:48:00Z — Boundary sync: review-signoff
+
+- **Boundary Type**: review-signoff
+- **Feature Ref**: 001-winui-eyes
+- **Iteration Number**: (none)
+- **Task ID**: (none)
+- **Auth Commit Hash**: f267df115f12bbc6248300d1d50916944736d0aa
+- **Recorded At**: 2026-06-01T23:48:00Z

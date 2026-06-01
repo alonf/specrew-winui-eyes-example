@@ -1,6 +1,6 @@
 {
   "schema": "v2",
-  "mode": "intake-or-resume",
+  "mode": "resume-feature",
   "feature_request": "",
   "feature_path": "C:\\Temp\\SpecrewTrials\\30beta6\\specs\\001-winui-eyes",
   "agent": "Squad",
@@ -8,17 +8,24 @@
   "launch_mode": "same-window",
   "copilot_autopilot": false,
   "project_state": {
-    "state": "greenfield-new",
+    "state": "existing-continue",
     "detected_entries": [
       ".agents",
       ".claude",
       ".cursor",
       ".vscode",
-      ".markdownlint.json"
+      "specs",
+      "src",
+      "tests",
+      ".markdownlint.json",
+      "Directory.Build.props",
+      "WinUIEyes.sln"
     ],
-    "has_brownfield_indicators": false,
-    "has_specs_directory": false,
-    "spec_directories": []
+    "has_brownfield_indicators": true,
+    "has_specs_directory": true,
+    "spec_directories": [
+      "001-winui-eyes"
+    ]
   },
   "brownfield_discovery": null,
   "delivery_guidance": {
@@ -75,9 +82,10 @@
   },
   "delegated_routing": {
     "enabled_agents": [
+      "claude",
       "copilot"
     ],
-    "independent_oversight_active": false,
+    "independent_oversight_active": true,
     "roles": {
       "Implementer": {
         "role": "Implementer",
@@ -90,26 +98,26 @@
       "Spec Steward": {
         "role": "Spec Steward",
         "requested_agent": "codex",
-        "effective_agent": "copilot",
-        "delegated": false,
-        "access_path": "copilot_default",
+        "effective_agent": "claude",
+        "delegated": true,
+        "access_path": "copilot_agent_hq",
         "fallback_reason": "preferred agent 'codex' is not enabled"
       },
       "Planner": {
         "role": "Planner",
         "requested_agent": "claude",
-        "effective_agent": "copilot",
-        "delegated": false,
-        "access_path": "copilot_default",
-        "fallback_reason": "preferred agent 'claude' is not enabled"
+        "effective_agent": "claude",
+        "delegated": true,
+        "access_path": "copilot_agent_hq",
+        "fallback_reason": null
       },
       "Reviewer": {
         "role": "Reviewer",
         "requested_agent": "claude",
-        "effective_agent": "copilot",
-        "delegated": false,
-        "access_path": "copilot_default",
-        "fallback_reason": "preferred agent 'claude' is not enabled"
+        "effective_agent": "claude",
+        "delegated": true,
+        "access_path": "copilot_agent_hq",
+        "fallback_reason": null
       },
       "Retro Facilitator": {
         "role": "Retro Facilitator",
@@ -124,20 +132,8 @@
       {
         "role": "Spec Steward",
         "requested_agent": "codex",
-        "actual_agent": "copilot",
+        "actual_agent": "claude",
         "reason": "preferred agent 'codex' is not enabled"
-      },
-      {
-        "role": "Planner",
-        "requested_agent": "claude",
-        "actual_agent": "copilot",
-        "reason": "preferred agent 'claude' is not enabled"
-      },
-      {
-        "role": "Reviewer",
-        "requested_agent": "claude",
-        "actual_agent": "copilot",
-        "reason": "preferred agent 'claude' is not enabled"
       }
     ]
   },
@@ -154,21 +150,25 @@
   },
   "session_state": {
     "active": true,
-    "boundary_type": "tasks",
+    "boundary_type": "review-signoff",
     "feature_ref": "001-winui-eyes",
     "feature_path": "C:\\Temp\\SpecrewTrials\\30beta6\\specs\\001-winui-eyes",
-    "iteration_number": "001",
+    "iteration_number": "",
     "task_id": null,
-    "auth_commit_hash": "69ccc9b8bc512465b6f8c96bb10541d7a91a7d4d",
-    "recorded_at": "2026-06-01T21:08:14Z"
+    "auth_commit_hash": "f267df115f12bbc6248300d1d50916944736d0aa",
+    "recorded_at": "2026-06-01T23:48:00Z"
   },
   "recovery_session": null,
-  "squad_model_overrides": {},
+  "squad_model_overrides": {
+    "Spec Steward": "claude-sonnet-4.5",
+    "Planner": "claude-sonnet-4.5",
+    "Reviewer": "claude-sonnet-4.5"
+  },
   "prompt_path": "C:\\Temp\\SpecrewTrials\\30beta6\\.specrew\\last-start-prompt.md",
   "summary_path": "C:\\Temp\\SpecrewTrials\\30beta6\\.specrew\\start-summary.md",
-  "generated_at_utc": "2026-06-01T21:08:14Z",
-  "specrew_version": "0.30.0-beta6",
-  "selected_host": "copilot",
+  "generated_at_utc": "2026-06-01T23:48:00Z",
+  "specrew_version": "0.30.0",
+  "selected_host": "claude",
   "available_hosts": {
     "claude": true,
     "cursor": true,
@@ -176,8 +176,8 @@
     "copilot": true,
     "antigravity": true
   },
-  "crew_runtime_status": "squad-runtime",
-  "runtime_class": "Squad",
+  "crew_runtime_status": "bootstrap_only",
+  "runtime_class": "non-Squad",
   "host_resolution": "flag",
   "user_profile": {
     "kind": "current-user-crew-interaction-profile",
@@ -220,7 +220,7 @@
   },
   "boundary_enforcement": {
     "enabled": true,
-    "last_authorized_boundary": "before-implement",
+    "last_authorized_boundary": "review-signoff",
     "pending_next_boundary": null,
     "policy_classes": {
       "specify": "human-judgment-required",
@@ -281,6 +281,14 @@
         "authorizing_human": "Alon",
         "recorded_at": "2026-06-01T23:54:16.606+03:00",
         "auth_commit_hash": "1a48fc86969738f423cfec73643fe871ad74a30f"
+      },
+      {
+        "from_boundary": "tasks",
+        "to_boundary": "review-signoff",
+        "verdict_text": "approved for review-signoff",
+        "authorizing_human": "Scribe",
+        "recorded_at": "2026-06-01T23:48:00Z",
+        "auth_commit_hash": "f267df115f12bbc6248300d1d50916944736d0aa"
       }
     ],
     "bypass_history": []
