@@ -252,3 +252,14 @@ No decisions recorded yet.
   4. iterations/001/plan.md: Updated T004 row from ".NET 8" to ".NET 10"
 - **Rationale**: Preserves alignment between user intent and artifact documentation without modifying requirement scope or traceability
 - **Boundary Status**: Feature remains in planning/review phase; repair occurred before implementation authorization
+
+## 2026-06-01T21:37:31Z — Boundary enforcement: before-implement
+
+- **Feature**: 001-winui-eyes
+- **Boundary Type**: before-implement
+- **Current Boundary**: tasks
+- **Requested Boundary**: before-implement
+- **Enforcement Action**: authorized
+- **Launch Mode**: same-window
+- **Agent Response Snippet**: (none)
+- **Reason**: Persisted authorization matched the requested boundary.

@@ -111,10 +111,11 @@ Build a Windows desktop toy as a packaged WinUI 3 / Windows App SDK application 
 
 ### Explicit Phase 2 Deferrals
 
-- `quality/hardening-gate.md` sign-off is required later before implementation starts at the next lifecycle boundary, but it is not produced in this planning step.
 - Strongest-class routing evidence remains explicit but deferred until the routed execution path exists.
 - Dedicated bug-hunter execution remains explicit but deferred to a later quality slice.
 - Drift automation remains explicit but deferred to later implementation/review work.
+
+**Note**: `quality/hardening-gate.md`, `quality/quality-evidence.md`, and `quality/mechanical-findings.json` are now produced as part of the before-implement readiness repair and are located in `iterations/001/quality/`.
 
 ## Research Summary
 
@@ -184,7 +185,16 @@ specs/001-winui-eyes/
 ├── research.md
 ├── data-model.md
 ├── quickstart.md
-└── tasks.md             # Deferred to the next lifecycle boundary; not created by this planning step
+├── tasks.md
+└── iterations/
+    └── 001/
+        ├── plan.md
+        ├── state.md
+        ├── drift-log.md
+        └── quality/
+            ├── quality-evidence.md
+            ├── hardening-gate.md
+            └── mechanical-findings.json
 ```
 
 `contracts/` is intentionally omitted because no external interface contract is appropriate for this desktop-local slice.

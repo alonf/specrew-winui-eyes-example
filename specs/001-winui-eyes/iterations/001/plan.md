@@ -1,8 +1,9 @@
-# Iteration Plan: 001 (Stub)
+# Iteration Plan: 001
 
 **Schema**: v1
 **Spec**: [../../spec.md](../../spec.md)
 **Status**: planning
+**Overall Verdict**: ready
 **Capacity**: 20.0/20 story_points
 **Started**: 2026-06-01
 **Completed**:
@@ -107,16 +108,28 @@
 | Review | 1.0 story_points | Reviewer walkthrough of tasks, coverage, and pre-implementation readiness artifacts |
 | Rework | 1.0 story_points | Reserved buffer if the reviewer requests task-plan edits before implementation approval |
 
+## Before-Implement Quality Gate
+
+**Status**: PASSED
+
+Quality artifacts documenting readiness for implementation:
+- [quality/quality-evidence.md](quality/quality-evidence.md) — Quality lenses applied, test integrity confirmed
+- [quality/hardening-gate.md](quality/hardening-gate.md) — Hardening sign-off and approval record
+- [quality/mechanical-findings.json](quality/mechanical-findings.json) — Deferred mechanical checks (post-implementation)
+
+All required before-implement artifacts are present and verified. Implementation may proceed.
+
 ## Traceability Summary
 
-- Requirement scope for this stub: FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011
+- Requirement scope: FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011
 - User stories represented in current scope: US1 (pointer tracking/session-only startup), US2 (click-to-spawn and selective close), US3 (random visible multi-screen placement)
-- Detailed planning is now populated in the task table with per-task requirement refs, owner, effort, status, and agent routing.
+- Detailed planning is populated in the task table with per-task requirement refs, owner, effort, status, and agent routing.
 - Planned effort totals 20.0/20 story_points, so the current task set is at capacity but not over the configured threshold; keep all deferred scope out of implementation unless the human explicitly re-plans capacity.
 
 ## Notes
 
-- This stub captures the planned scope pending detailed planning in the Specrew Planning ceremony.
-- Every task row is now traceable to at least one FR/SC and assigned to a baseline owner role.
-- Keep Status: planning until the tasks boundary is reviewed and a later before-implement approval is granted.
+- Iteration plan now has full task decomposition with requirement traceability and effort estimates.
+- Every task row is traceable to at least one FR/SC and assigned to a baseline owner role.
+- Status remains "planning" (canonical state during execution); "Overall Verdict: ready" indicates before-implement gate approval.
 - Current plan fits the configured capacity exactly; any added scope should defer from the lowest-priority slices first (US3, then polish work that does not alter requirement coverage).
+- Quality artifacts have been generated and are ready for reviewer validation during the review phase.
