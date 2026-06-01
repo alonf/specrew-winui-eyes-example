@@ -7,7 +7,7 @@
 **Requested Review Class**: `strongest-available`
 **Effective Review Class**: `strongest-available`
 **Overall Verdict**: `ready`
-**Approval Ref**: `—`
+**Approval Ref**: `1a48fc86969738f423cfec73643fe871ad74a30f`
 **Reviewed By**: Spec Steward
 **Reviewed At**: 2026-06-01T23:54:16.606+03:00
 
@@ -24,4 +24,4 @@
 ## Notes
 
 - All five canonical hardening concerns are now expressed in the required order with non-blocking pre-implementation dispositions.
-- This repair preserves the approved WinUI 3 /.NET 10 slice and does not authorize implementation or any scope expansion.
+- This gate preserves the approved WinUI 3 /.NET 10 slice and authorizes implementation of the planned scope only (no additional scope expansion).

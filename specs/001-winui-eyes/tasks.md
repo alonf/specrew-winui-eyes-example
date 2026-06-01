@@ -29,10 +29,10 @@
 
 **Purpose**: Scaffold the solution and verification projects before feature work starts.
 
-- [ ] T001 Create the solution and add all planned project references in WinUIEyes.sln
-- [ ] T002 [P] Configure WinUI, Windows App SDK, and core package references in src/WinUIEyes.App/WinUIEyes.App.csproj and src/WinUIEyes.Core/WinUIEyes.Core.csproj
-- [ ] T003 [P] Configure xUnit and MSTest package references in tests/WinUIEyes.Core.Tests/WinUIEyes.Core.Tests.csproj and tests/WinUIEyes.App.IntegrationTests/WinUIEyes.App.IntegrationTests.csproj
-- [ ] T004 [P] Add shared .NET 10 compiler and analyzer settings in Directory.Build.props
+- [X] T001 Create the solution and add all planned project references in WinUIEyes.sln
+- [X] T002 [P] Configure WinUI, Windows App SDK, and core package references in src/WinUIEyes.App/WinUIEyes.App.csproj and src/WinUIEyes.Core/WinUIEyes.Core.csproj
+- [X] T003 [P] Configure xUnit and MSTest package references in tests/WinUIEyes.Core.Tests/WinUIEyes.Core.Tests.csproj and tests/WinUIEyes.App.IntegrationTests/WinUIEyes.App.IntegrationTests.csproj
+- [X] T004 [P] Add shared .NET 10 compiler and analyzer settings in Directory.Build.props
 
 ---
 
@@ -42,12 +42,12 @@
 
 **⚠️ CRITICAL**: Complete this phase before implementing any user story.
 
-- [ ] T005 [P] Create session and pointer runtime entities in src/WinUIEyes.Core/Models/EyesSession.cs and src/WinUIEyes.Core/Models/PointerSnapshot.cs
-- [ ] T006 [P] Create window, screen, and spawn request entities in src/WinUIEyes.Core/Models/EyesWindow.cs, src/WinUIEyes.Core/Models/DetectedScreen.cs, and src/WinUIEyes.Core/Models/SpawnRequest.cs
-- [ ] T007 [P] Define pointer, display, randomness, and window-host seams in src/WinUIEyes.Core/Services/IPointerTracker.cs, src/WinUIEyes.Core/Services/IDisplayAreaProvider.cs, src/WinUIEyes.Core/Services/IRandomSource.cs, and src/WinUIEyes.Core/Coordination/IEyesWindowHost.cs
-- [ ] T008 Implement the session registry and lifecycle coordination scaffold in src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs
-- [ ] T009 [P] Add Win32 pointer and WinUI display adapters in src/WinUIEyes.App/Interop/NativeMethods.cs, src/WinUIEyes.App/Interop/GetCursorPosPointerTracker.cs, and src/WinUIEyes.App/Interop/DisplayAreaProvider.cs
-- [ ] T010 Implement the app composition root and window factory registration in src/WinUIEyes.App/App.xaml.cs and src/WinUIEyes.App/Windows/EyesWindowFactory.cs
+- [X] T005 [P] Create session and pointer runtime entities in src/WinUIEyes.Core/Models/EyesSession.cs and src/WinUIEyes.Core/Models/PointerSnapshot.cs
+- [X] T006 [P] Create window, screen, and spawn request entities in src/WinUIEyes.Core/Models/EyesWindow.cs, src/WinUIEyes.Core/Models/DetectedScreen.cs, and src/WinUIEyes.Core/Models/SpawnRequest.cs
+- [X] T007 [P] Define pointer, display, randomness, and window-host seams in src/WinUIEyes.Core/Services/IPointerTracker.cs, src/WinUIEyes.Core/Services/IDisplayAreaProvider.cs, src/WinUIEyes.Core/Services/IRandomSource.cs, and src/WinUIEyes.Core/Coordination/IEyesWindowHost.cs
+- [X] T008 Implement the session registry and lifecycle coordination scaffold in src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs
+- [X] T009 [P] Add Win32 pointer and WinUI display adapters in src/WinUIEyes.App/Interop/NativeMethods.cs, src/WinUIEyes.App/Interop/GetCursorPosPointerTracker.cs, and src/WinUIEyes.App/Interop/DisplayAreaProvider.cs
+- [X] T010 Implement the app composition root and window factory registration in src/WinUIEyes.App/App.xaml.cs and src/WinUIEyes.App/Windows/EyesWindowFactory.cs
 
 **Checkpoint**: Foundation ready; user-story implementation can begin.
 
@@ -61,17 +61,17 @@
 
 ### Tests for User Story 1
 
-- [ ] T011 [P] [US1] Add gaze-vector direction and edge-clamping unit tests in tests/WinUIEyes.Core.Tests/Geometry/GazeVectorCalculatorTests.cs
-- [ ] T012 [P] [US1] Add startup, fresh-session, and final-window-exit integration checks in tests/WinUIEyes.App.IntegrationTests/Startup/AppLaunchLifecycleTests.cs
-- [ ] T013 [P] [US1] Add pointer polling fan-out unit tests in tests/WinUIEyes.Core.Tests/Coordination/PointerTrackingCoordinatorTests.cs
+- [X] T011 [P] [US1] Add gaze-vector direction and edge-clamping unit tests in tests/WinUIEyes.Core.Tests/Geometry/GazeVectorCalculatorTests.cs
+- [X] T012 [P] [US1] Add startup, fresh-session, and final-window-exit integration checks in tests/WinUIEyes.App.IntegrationTests/Startup/AppLaunchLifecycleTests.cs
+- [X] T013 [P] [US1] Add pointer polling fan-out unit tests in tests/WinUIEyes.Core.Tests/Coordination/PointerTrackingCoordinatorTests.cs
 
 ### Implementation for User Story 1
 
-- [ ] T014 [P] [US1] Implement global-to-local gaze math and pupil-range clamping in src/WinUIEyes.Core/Geometry/GazeVectorCalculator.cs
-- [ ] T015 [US1] Implement pointer polling cadence and snapshot publishing in src/WinUIEyes.Core/Services/PointerPollingService.cs
-- [ ] T016 [US1] Implement pointer-driven presentation state in src/WinUIEyes.App/Views/EyesViewModel.cs
-- [ ] T017 [US1] Build the minimal eyes-only window UI and gaze bindings in src/WinUIEyes.App/Windows/EyesWindow.xaml and src/WinUIEyes.App/Windows/EyesWindow.xaml.cs
-- [ ] T018 [US1] Launch the initial eyes window and exit when the last window closes in src/WinUIEyes.App/App.xaml.cs and src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs
+- [X] T014 [P] [US1] Implement global-to-local gaze math and pupil-range clamping in src/WinUIEyes.Core/Geometry/GazeVectorCalculator.cs
+- [X] T015 [US1] Implement pointer polling cadence and snapshot publishing in src/WinUIEyes.Core/Services/PointerPollingService.cs
+- [X] T016 [US1] Implement pointer-driven presentation state in src/WinUIEyes.App/Views/EyesViewModel.cs
+- [X] T017 [US1] Build the minimal eyes-only window UI and gaze bindings in src/WinUIEyes.App/Windows/EyesWindow.xaml and src/WinUIEyes.App/Windows/EyesWindow.xaml.cs
+- [X] T018 [US1] Launch the initial eyes window and exit when the last window closes in src/WinUIEyes.App/App.xaml.cs and src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs
 
 **Checkpoint**: User Story 1 delivers the MVP and is independently testable.
 
@@ -85,15 +85,15 @@
 
 ### Tests for User Story 2
 
-- [ ] T019 [P] [US2] Add exactly-one-spawn sequencing unit tests in tests/WinUIEyes.Core.Tests/Coordination/SpawnRequestCoordinatorTests.cs
-- [ ] T020 [P] [US2] Add click-to-spawn and selective-close integration checks in tests/WinUIEyes.App.IntegrationTests/Windows/EyesWindowSpawnTests.cs
+- [X] T019 [P] [US2] Add exactly-one-spawn sequencing unit tests in tests/WinUIEyes.Core.Tests/Coordination/SpawnRequestCoordinatorTests.cs
+- [X] T020 [P] [US2] Add click-to-spawn and selective-close integration checks in tests/WinUIEyes.App.IntegrationTests/Windows/EyesWindowSpawnTests.cs
 
 ### Implementation for User Story 2
 
-- [ ] T021 [P] [US2] Extend active-window coordination for spawn origin tracking and sibling survivability in src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs
-- [ ] T022 [US2] Raise click-to-spawn commands from each eyes surface in src/WinUIEyes.App/Windows/EyesWindow.xaml and src/WinUIEyes.App/Windows/EyesWindow.xaml.cs
-- [ ] T023 [US2] Create child-window hosting and registration flow in src/WinUIEyes.App/Windows/EyesWindowFactory.cs and src/WinUIEyes.App/App.xaml.cs
-- [ ] T024 [US2] Preserve pointer tracking after spawns and single-window closes in src/WinUIEyes.App/Views/EyesViewModel.cs and src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs
+- [X] T021 [P] [US2] Extend active-window coordination for spawn origin tracking and sibling survivability in src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs
+- [X] T022 [US2] Raise click-to-spawn commands from each eyes surface in src/WinUIEyes.App/Windows/EyesWindow.xaml and src/WinUIEyes.App/Windows/EyesWindow.xaml.cs
+- [X] T023 [US2] Create child-window hosting and registration flow in src/WinUIEyes.App/Windows/EyesWindowFactory.cs and src/WinUIEyes.App/App.xaml.cs
+- [X] T024 [US2] Preserve pointer tracking after spawns and single-window closes in src/WinUIEyes.App/Views/EyesViewModel.cs and src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs
 
 **Checkpoint**: User Stories 1 and 2 now work together without breaking independent spawn semantics.
 
@@ -107,15 +107,15 @@
 
 ### Tests for User Story 3
 
-- [ ] T025 [P] [US3] Add multi-screen placement bounds and visibility unit tests in tests/WinUIEyes.Core.Tests/Services/WindowPlacementServiceTests.cs
-- [ ] T026 [P] [US3] Add display-area work-area sampling integration checks in tests/WinUIEyes.App.IntegrationTests/Interop/DisplayAreaProviderTests.cs
+- [X] T025 [P] [US3] Add multi-screen placement bounds and visibility unit tests in tests/WinUIEyes.Core.Tests/Services/WindowPlacementServiceTests.cs
+- [X] T026 [P] [US3] Add display-area work-area sampling integration checks in tests/WinUIEyes.App.IntegrationTests/Interop/DisplayAreaProviderTests.cs
 
 ### Implementation for User Story 3
 
-- [ ] T027 [P] [US3] Implement deterministic random screen selection and visible-position resolution in src/WinUIEyes.Core/Services/WindowPlacementService.cs
-- [ ] T028 [US3] Refresh detected display work areas on each spawn in src/WinUIEyes.App/Interop/DisplayAreaProvider.cs and src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs
-- [ ] T029 [US3] Apply resolved spawn coordinates through AppWindow positioning in src/WinUIEyes.App/Windows/EyesWindowFactory.cs
-- [ ] T030 [US3] Clamp edge-case and oversized placements to valid work-area bounds in src/WinUIEyes.Core/Services/WindowPlacementService.cs
+- [X] T027 [P] [US3] Implement deterministic random screen selection and visible-position resolution in src/WinUIEyes.Core/Services/WindowPlacementService.cs
+- [X] T028 [US3] Refresh detected display work areas on each spawn in src/WinUIEyes.App/Interop/DisplayAreaProvider.cs and src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs
+- [X] T029 [US3] Apply resolved spawn coordinates through AppWindow positioning in src/WinUIEyes.App/Windows/EyesWindowFactory.cs
+- [X] T030 [US3] Clamp edge-case and oversized placements to valid work-area bounds in src/WinUIEyes.Core/Services/WindowPlacementService.cs
 
 **Checkpoint**: All planned user stories are implemented with fully visible multi-screen placement.
 
@@ -125,10 +125,10 @@
 
 **Purpose**: Finalize verification, traceability, and manual evidence without expanding scope beyond v1.
 
-- [ ] T031 [P] Add a manual smoke checklist for desktop validation in tests/WinUIEyes.App.IntegrationTests/Manual/manual-smoke-checklist.md
-- [ ] T032 [P] Update verification commands and deferred-scope guardrails in specs/001-winui-eyes/quickstart.md
-- [ ] T033 Run solution build and xUnit validation from WinUIEyes.sln and tests/WinUIEyes.Core.Tests/WinUIEyes.Core.Tests.csproj
-- [ ] T034 Run MSTest windowing-seam validation from tests/WinUIEyes.App.IntegrationTests/WinUIEyes.App.IntegrationTests.csproj and reconcile failures in src/WinUIEyes.App/App.xaml.cs and src/WinUIEyes.App/Windows/EyesWindowFactory.cs
+- [X] T031 [P] Add a manual smoke checklist for desktop validation in tests/WinUIEyes.App.IntegrationTests/Manual/manual-smoke-checklist.md
+- [X] T032 [P] Update verification commands and deferred-scope guardrails in specs/001-winui-eyes/quickstart.md
+- [X] T033 Run solution build and xUnit validation from WinUIEyes.sln and tests/WinUIEyes.Core.Tests/WinUIEyes.Core.Tests.csproj
+- [X] T034 Run MSTest windowing-seam validation from tests/WinUIEyes.App.IntegrationTests/WinUIEyes.App.IntegrationTests.csproj and reconcile failures in src/WinUIEyes.App/App.xaml.cs and src/WinUIEyes.App/Windows/EyesWindowFactory.cs
 - [ ] T035 Execute the manual desktop smoke flow from specs/001-winui-eyes/quickstart.md and capture outcomes in specs/001-winui-eyes/manual-smoke-notes.md
 
 ---
@@ -231,3 +231,4 @@ Task T027: Implement deterministic random screen selection and visible-position 
 - All checklist items follow the required `- [ ] T### [P?] [US?] Description with exact file path` format.
 - Story phases are ordered by priority and keep user-story labels only where required.
 - Each story includes required unit, integration, and/or manual verification tasks aligned to the plan.
+

@@ -4,7 +4,7 @@
 
 **Created**: 2026-06-01
 
-**Status**: Draft
+**Status**: Approved
 
 **Input**: User description: "Build a Windows desktop app that behaves like Unix eyes for Windows. Every eyes window tracks the global mouse pointer. Clicking any eyes window creates one additional eyes window. New windows appear at random positions across all detected screens. v1 is session-only with no restore or persistence across launches. Keep v1 focused on tracking and spawning only."
 
@@ -108,4 +108,3 @@ As a user, I see each newly created eyes window appear in a random visible posit
 - Closing the last remaining eyes window ends the session completely; window count and placement are intentionally discarded between launches.
 - The initial release does not need tray interactions, settings, saved preferences, or other controls beyond launching, tracking, and click-to-spawn behavior.
 - **Implementation Platform**: The feature MUST be built for .NET 10 with C# 12 and the Windows App SDK (WinUI 3).
-

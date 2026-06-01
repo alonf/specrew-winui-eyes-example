@@ -7,7 +7,7 @@ This quickstart describes the intended development and verification flow for the
 ## Prerequisites
 
 - Windows 10 version 1809+ or Windows 11
-- .NET 8 SDK
+- .NET 10 SDK
 - Visual Studio 2022/2026 with Windows App SDK / WinUI desktop tooling
 - A desktop session with at least one active display (use two displays when validating multi-monitor behavior)
 
@@ -28,13 +28,16 @@ tests/WinUIEyes.App.IntegrationTests/
    ```
 2. Build the solution with analyzers enabled.
    ```powershell
-   dotnet build
+   dotnet build WinUIEyes.sln
    ```
 3. Run the unit test suite for core logic.
    ```powershell
-   dotnet test tests/WinUIEyes.Core.Tests
+   dotnet test tests/WinUIEyes.Core.Tests/WinUIEyes.Core.Tests.csproj
    ```
-4. Run the WinUI integration tests with the selected Visual Studio/VSTest runner once the packaged test project exists.
+4. Run the WinUI integration tests.
+   ```powershell
+   dotnet test tests/WinUIEyes.App.IntegrationTests/WinUIEyes.App.IntegrationTests.csproj
+   ```
 5. Launch the desktop app from `src/WinUIEyes.App`.
    ```powershell
    dotnet run --project src/WinUIEyes.App
@@ -85,3 +88,4 @@ tests/WinUIEyes.App.IntegrationTests/
 - Window/session persistence across launches
 - Tray icon, settings, or management UI
 - Artificial API/CLI contracts
+- Any behavior that closes sibling windows when one window is closed

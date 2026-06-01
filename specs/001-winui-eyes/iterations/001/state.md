@@ -1,16 +1,17 @@
 # Iteration State: 001
 
 **Schema**: v1
-**Last Completed Task**: (none)
-**Tasks Remaining**: T001, T002, T003, T004, T005, T006, T007, T008, T009, T010, T011, T012, T013, T014, T015, T016, T017, T018, T019, T020, T021, T022, T023, T024, T025, T026, T027, T028, T029, T030, T031, T032, T033, T034, T035
+**Last Completed Task**: T034
+**Tasks Remaining**: T035
 **In Progress**: (none)
-**Baseline Ref**: a1d7036084761171f57b5625177e8f34f67f4f1a
-**Updated**: 2026-06-01T23:54:16.606+03:00
+**Baseline Ref**: 1a48fc86969738f423cfec73643fe871ad74a30f
+**Updated**: 2026-06-02T00:00:00+03:00
 
 ## Execution Summary
 
-- Execution has not started yet.
-- This artifact was scaffolded before task execution so resume state can be updated after each task.
+- Implemented setup/foundation and US1->US3 slices through automated verification.
+- Automated validation passed: solution build, xUnit suite, MSTest integration checks.
+- Manual smoke execution is blocked in this non-interactive CLI environment; reviewer-run desktop smoke remains.
 
 ## Notes
 
@@ -35,15 +36,15 @@
 <!-- >>> specrew-managed resume-report >>> -->
 ## Resume Report
 
-- **Timestamp**: 2026-06-01T23:54:16.606+03:00
+- **Timestamp**: 2026-06-02T00:00:00+03:00
 - **Mode**: continue
-- **Status**: ready
-- **Last Completed Task**: (none)
-- **Next Suggested Task**: T001
-- **Next Recovery Action**: (none)
+- **Status**: blocked
+- **Last Completed Task**: T034
+- **Next Suggested Task**: T035
+- **Next Recovery Action**: Run manual smoke flow on interactive Windows desktop and record outcomes in `specs/001-winui-eyes/manual-smoke-notes.md`.
 - **In-Progress Tasks**: (none)
-- **Remaining Tasks**: T001, T002, T003, T004, T005, T006, T007, T008, T009, T010, T011, T012, T013, T014, T015, T016, T017, T018, T019, T020, T021, T022, T023, T024, T025, T026, T027, T028, T029, T030, T031, T032, T033, T034, T035
+- **Remaining Tasks**: T035
 - **Repair Escalation**: inactive
-- **Blockers**: (none)
-- **Salvageable Tasks**: n/a
+- **Blockers**: Interactive desktop session unavailable in CLI sandbox for manual smoke.
+- **Salvageable Tasks**: T035
 <!-- <<< specrew-managed resume-report <<< -->

@@ -1,9 +1,9 @@
 # Research: WinUI Eyes
 
-## Decision 1: Use WinUI 3 on .NET 8 with the Windows App SDK
+## Decision 1: Use WinUI 3 on .NET 10 with the Windows App SDK
 
-- **Decision**: Implement the slice as a packaged Windows desktop app using C#/.NET 8, WinUI 3, and the Windows App SDK stable 2.x line.
-- **Rationale**: The feature is explicitly Windows-desktop scoped, needs native multi-window behavior, and benefits from the current Microsoft-recommended Windows UI stack. .NET 8 gives an LTS base while WinUI 3 supplies modern XAML UI and `AppWindow`/`DisplayArea` integration.
+- **Decision**: Implement the slice as a packaged Windows desktop app using C#/.NET 10, WinUI 3, and the Windows App SDK stable 2.x line.
+- **Rationale**: The feature is explicitly Windows-desktop scoped, needs native multi-window behavior, and benefits from the current Microsoft-recommended Windows UI stack. .NET 10 aligns with the approved implementation constraint while WinUI 3 supplies modern XAML UI and `AppWindow`/`DisplayArea` integration.
 - **Alternatives considered**:
   - **WPF**: workable, but not the preferred greenfield Microsoft UI direction.
   - **WinForms**: faster for prototypes but a weaker fit for the intended visual experience.
@@ -60,7 +60,7 @@
 
 | Unknown | Resolution |
 | --- | --- |
-| Recommended Windows stack | WinUI 3 + Windows App SDK on .NET 8 |
+| Recommended Windows stack | WinUI 3 + Windows App SDK on .NET 10 |
 | Multi-window mechanism | WinUI `Window` per eyes instance, positioned through `AppWindow` |
 | Global pointer source | `GetCursorPos` polling behind an abstraction |
 | Multi-monitor placement | `DisplayArea.FindAll()` + `WorkArea` |

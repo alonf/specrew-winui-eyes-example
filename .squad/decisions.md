@@ -338,3 +338,25 @@ No decisions recorded yet.
 - **Tier**: efficiency
 - **Applied Model**: (none)
 - **Override Count**: 0
+
+## 2026-06-01T21:52:03Z — Boundary enforcement: before-implement
+
+- **Feature**: 001-winui-eyes
+- **Boundary Type**: before-implement
+- **Current Boundary**: tasks
+- **Requested Boundary**: before-implement
+- **Enforcement Action**: authorized
+- **Launch Mode**: same-window
+- **Agent Response Snippet**: (none)
+- **Reason**: Persisted authorization matched the requested boundary.
+
+## 2026-06-01T22:05:27Z — Boundary enforcement: before-implement
+
+- **Feature**: 001-winui-eyes
+- **Boundary Type**: before-implement
+- **Current Boundary**: tasks
+- **Requested Boundary**: before-implement
+- **Enforcement Action**: authorized
+- **Launch Mode**: same-window
+- **Agent Response Snippet**: (none)
+- **Reason**: Persisted authorization matched the requested boundary.

@@ -134,3 +134,10 @@ The following dimensions were explicitly deemed not-applicable during planning:
 **Gate Verdict**: PASS
 
 This iteration is ready to proceed to implementation. All required quality-lens evidence is documented, mechanical-findings will be captured post-implementation, and verification evidence is planned.
+
+## Post-Implementation Evidence Snapshot (2026-06-02)
+
+- `dotnet build WinUIEyes.sln` ✅ succeeded.
+- `dotnet test tests/WinUIEyes.Core.Tests/WinUIEyes.Core.Tests.csproj --no-build` ✅ 5/5 passed.
+- `dotnet test tests/WinUIEyes.App.IntegrationTests/WinUIEyes.App.IntegrationTests.csproj --no-build` ✅ 5/5 passed.
+- Manual desktop smoke remains pending in interactive reviewer environment; see `specs/001-winui-eyes/manual-smoke-notes.md`.
