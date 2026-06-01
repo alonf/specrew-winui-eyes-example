@@ -49,6 +49,13 @@
       "response_text": "",
       "handoff_present": false,
       "recorded_at": "2026-06-01T23:48:01Z"
+    },
+    {
+      "commit": "69a930a1a38bc5db8dc9b965cb30895ad5f6f890",
+      "boundary": "retro",
+      "response_text": "",
+      "handoff_present": false,
+      "recorded_at": "2026-06-01T23:57:27Z"
     }
   ]
 }
