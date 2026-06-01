@@ -168,3 +168,12 @@ No decisions recorded yet.
 - **Launch Mode**: same-window
 - **Agent Response Snippet**: (none)
 - **Reason**: Persisted authorization matched the requested boundary.
+
+## 2026-06-01T19:36:08Z — Boundary sync: plan
+
+- **Boundary Type**: plan
+- **Feature Ref**: 001-winui-eyes
+- **Iteration Number**: (none)
+- **Task ID**: (none)
+- **Auth Commit Hash**: 5434c3f9d3c1b211903952138ac3003c6bc538b1
+- **Recorded At**: 2026-06-01T19:36:07Z

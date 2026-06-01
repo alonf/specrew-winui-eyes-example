@@ -28,6 +28,13 @@
       "response_text": "",
       "handoff_present": false,
       "recorded_at": "2026-06-01T19:16:11Z"
+    },
+    {
+      "commit": "5434c3f9d3c1b211903952138ac3003c6bc538b1",
+      "boundary": "plan",
+      "response_text": "",
+      "handoff_present": false,
+      "recorded_at": "2026-06-01T19:36:08Z"
     }
   ]
 }
