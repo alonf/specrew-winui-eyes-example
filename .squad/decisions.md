@@ -97,3 +97,34 @@ No decisions recorded yet.
 - **Commits**: 66989d96f564dabd6e0cda9ece3540f0a6c7f25a, 978c34db1d1695d1d9e104b34858a8ae9f53fca4
 - **Documentation Sync**: Team decision, orchestration, and session logs updated by Scribe. Feature spec steward work documented in agents/spec-steward/history.md cross-reference.
 - **Next Boundary**: clarify (when authorized)
+
+## 2026-06-01T19:01:50Z — Boundary enforcement: clarify
+
+- **Feature**: 001-winui-eyes
+- **Boundary Type**: clarify
+- **Current Boundary**: specify
+- **Requested Boundary**: clarify
+- **Enforcement Action**: blocked
+- **Launch Mode**: same-window
+- **Agent Response Snippet**: (none)
+- **Reason**: No persisted authorization matched specify -> clarify.
+
+## 2026-06-01T19:04:11Z — Boundary enforcement: clarify
+
+- **Feature**: 001-winui-eyes
+- **Boundary Type**: clarify
+- **Current Boundary**: specify
+- **Requested Boundary**: clarify
+- **Enforcement Action**: authorized
+- **Launch Mode**: same-window
+- **Agent Response Snippet**: (none)
+- **Reason**: Persisted authorization matched the requested boundary.
+
+## 2026-06-01T19:04:23Z — Boundary sync: clarify
+
+- **Boundary Type**: clarify
+- **Feature Ref**: 001-winui-eyes
+- **Iteration Number**: (none)
+- **Task ID**: (none)
+- **Auth Commit Hash**: 25aec0ad109479fe2603978c321a0dcda23e8faf
+- **Recorded At**: 2026-06-01T19:04:23Z

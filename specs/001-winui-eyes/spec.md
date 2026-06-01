@@ -8,6 +8,12 @@
 
 **Input**: User description: "Build a Windows desktop app that behaves like Unix eyes for Windows. Every eyes window tracks the global mouse pointer. Clicking any eyes window creates one additional eyes window. New windows appear at random positions across all detected screens. v1 is session-only with no restore or persistence across launches. Keep v1 focused on tracking and spawning only."
 
+## Clarifications
+
+### Session 2026-06-01
+
+- Q: What is the v1 window-closing behavior? → A: Closing one eyes window removes only that window; the app exits when the last window closes.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Follow the pointer everywhere (Priority: P1)
@@ -61,6 +67,7 @@ As a user, I see each newly created eyes window appear in a random visible posit
 - How does the system handle a display being connected, disconnected, or having its layout changed while the app is running? New windows should use the current set of detected screens and remain visible.
 - What happens if rapid repeated clicks create many windows in quick succession? Each click should create only one additional window and should not interrupt tracking in existing windows.
 - How does the system handle random placement that would otherwise place a window partially off-screen? The final placement should keep the full window visible on a detected screen.
+- What happens when the user closes one eyes window while others remain open? Only the selected window should close, and the application should keep running until the last remaining eyes window is closed.
 
 ## Requirements *(mandatory)*
 
@@ -75,6 +82,8 @@ As a user, I see each newly created eyes window appear in a random visible posit
 - **FR-007**: The system MUST account for all currently detected screens when selecting the placement of a newly created eyes window.
 - **FR-008**: v1 MUST be session-only, meaning eyes windows are not restored or persisted after the application closes.
 - **FR-009**: v1 MUST limit user-facing behavior to eyes tracking and click-to-spawn interactions, excluding tray controls, settings, and other management surfaces.
+- **FR-010**: Closing an eyes window MUST remove only that specific window while other eyes windows remain open and tracking.
+- **FR-011**: The application MUST exit when the last remaining eyes window is closed.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -90,10 +99,11 @@ As a user, I see each newly created eyes window appear in a random visible posit
 - **SC-002**: In a 20-click spawning test, each click creates exactly one additional eyes window with no missed or duplicate spawns.
 - **SC-003**: In a multi-screen setup, 100% of spawned windows appear fully visible on a detected screen during a 20-window sampling run.
 - **SC-004**: After closing and reopening the application, the app starts a fresh session with no previously opened eyes windows restored.
+- **SC-005**: In a manual close-flow test with three open eyes windows, closing one window leaves the other two running, and closing the final remaining window exits the application.
 
 ## Assumptions
 
 - v1 is intended as a lightweight desktop toy experience rather than a background utility or configurable productivity tool.
 - The app may run on single-screen or multi-screen desktop setups, and multi-screen support applies whenever additional screens are detected.
-- Closing the application ends the session completely; window count and placement are intentionally discarded between launches.
+- Closing the last remaining eyes window ends the session completely; window count and placement are intentionally discarded between launches.
 - The initial release does not need tray interactions, settings, saved preferences, or other controls beyond launching, tracking, and click-to-spawn behavior.
