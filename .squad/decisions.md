@@ -84,3 +84,16 @@ No decisions recorded yet.
 - **Task ID**: (none)
 - **Auth Commit Hash**: 66989d96f564dabd6e0cda9ece3540f0a6c7f25a
 - **Recorded At**: 2026-06-01T18:54:24Z
+
+## 2026-06-01T21:56:26Z — Orchestration: WinUI Eyes Feature Specification Completed
+
+- **Agent Role**: spec-steward (speckit-specify)
+- **Feature Ref**: 001-winui-eyes
+- **Boundary Phase**: specify (completed)
+- **Outcome**: Specification artifacts created and boundary sync recorded
+- **Produced Artifacts**:
+  - `specs/001-winui-eyes/spec.md` — Feature specification document
+  - `specs/001-winui-eyes/checklists/*` — Feature checklists and quality gates
+- **Commits**: 66989d96f564dabd6e0cda9ece3540f0a6c7f25a, 978c34db1d1695d1d9e104b34858a8ae9f53fca4
+- **Documentation Sync**: Team decision, orchestration, and session logs updated by Scribe. Feature spec steward work documented in agents/spec-steward/history.md cross-reference.
+- **Next Boundary**: clarify (when authorized)
