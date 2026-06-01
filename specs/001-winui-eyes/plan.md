@@ -6,11 +6,11 @@
 
 ## Summary
 
-Build a Windows desktop toy as a packaged WinUI 3 / Windows App SDK application on .NET 8. The app opens with one eyes window, tracks the desktop-wide cursor for every open window, spawns exactly one additional window per click, and places new windows at random fully visible positions across currently detected displays. The implementation stays session-only, intentionally omits persistence and management UI, and keeps view-independent math and placement logic in a testable core library.
+Build a Windows desktop toy as a packaged WinUI 3 / Windows App SDK application on .NET 10. The app opens with one eyes window, tracks the desktop-wide cursor for every open window, spawns exactly one additional window per click, and places new windows at random fully visible positions across currently detected displays. The implementation stays session-only, intentionally omits persistence and management UI, and keeps view-independent math and placement logic in a testable core library.
 
 ## Technical Context
 
-**Language/Version**: C# 12 on .NET 8 LTS
+**Language/Version**: C# 12 on .NET 10
 
 **Primary Dependencies**: WinUI 3 (`Microsoft.UI.Xaml`), Windows App SDK 2.x stable line (`Microsoft.UI.Windowing`, `DisplayArea`, `AppWindow`), Win32 `GetCursorPos` interop via CsWin32 or targeted P/Invoke, .NET built-in analyzers
 

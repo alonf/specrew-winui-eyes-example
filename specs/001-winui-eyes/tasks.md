@@ -32,7 +32,7 @@
 - [ ] T001 Create the solution and add all planned project references in WinUIEyes.sln
 - [ ] T002 [P] Configure WinUI, Windows App SDK, and core package references in src/WinUIEyes.App/WinUIEyes.App.csproj and src/WinUIEyes.Core/WinUIEyes.Core.csproj
 - [ ] T003 [P] Configure xUnit and MSTest package references in tests/WinUIEyes.Core.Tests/WinUIEyes.Core.Tests.csproj and tests/WinUIEyes.App.IntegrationTests/WinUIEyes.App.IntegrationTests.csproj
-- [ ] T004 [P] Add shared .NET 8 compiler and analyzer settings in Directory.Build.props
+- [ ] T004 [P] Add shared .NET 10 compiler and analyzer settings in Directory.Build.props
 
 ---
 
