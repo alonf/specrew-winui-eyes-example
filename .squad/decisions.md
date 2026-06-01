@@ -1,0 +1,86 @@
+# Squad Decisions
+
+## Active Decisions
+
+No decisions recorded yet.
+
+## Governance
+
+- All meaningful changes require team consensus
+- Document architectural decisions here
+- Keep history focused on work, decisions focused on direction
+
+## 2026-06-01T18:43:08Z — Delegated routing plan
+
+- **Enabled Agents**: copilot
+- **Independent Oversight Active**: False
+- **Roles**:
+  - Implementer | requested=copilot | actual=copilot | model=(platform default) | status=honored | fallback=(none)
+  - Spec Steward | requested=codex | actual=copilot | model=(platform default) | status=fell-back | fallback=preferred agent 'codex' is not enabled
+  - Planner | requested=claude | actual=copilot | model=(platform default) | status=fell-back | fallback=preferred agent 'claude' is not enabled
+  - Reviewer | requested=claude | actual=copilot | model=(platform default) | status=fell-back | fallback=preferred agent 'claude' is not enabled
+  - Retro Facilitator | requested=copilot | actual=copilot | model=(platform default) | status=honored | fallback=(none)
+
+## 2026-06-01T18:43:08Z — Routing evidence: Spec Steward
+
+- **Decision ID**: routing-evidence-eeb5c3c3522c
+- **Type**: routing-evidence
+- **Affected Requirement**: FR-043
+- **Affected Iteration**: (none)
+- **Approving Human**: (none)
+- **Recorded At**: 2026-06-01T18:43:08Z
+- **Next Action**: none
+- **Rationale**: Delegated lifecycle routing was applied for role 'Spec Steward'.
+
+- **Routing Evidence**: Spec Steward | requested=codex | actual=copilot | model=(platform default) | status=fell-back | fallback=preferred agent 'codex' is not enabled
+
+## 2026-06-01T18:43:08Z — Routing evidence: Planner
+
+- **Decision ID**: routing-evidence-dbfa400f13a3
+- **Type**: routing-evidence
+- **Affected Requirement**: FR-043
+- **Affected Iteration**: (none)
+- **Approving Human**: (none)
+- **Recorded At**: 2026-06-01T18:43:08Z
+- **Next Action**: none
+- **Rationale**: Delegated lifecycle routing was applied for role 'Planner'.
+
+- **Routing Evidence**: Planner | requested=claude | actual=copilot | model=(platform default) | status=fell-back | fallback=preferred agent 'claude' is not enabled
+
+## 2026-06-01T18:43:08Z — Routing evidence: Reviewer
+
+- **Decision ID**: routing-evidence-fa9df85d01c5
+- **Type**: routing-evidence
+- **Affected Requirement**: FR-043
+- **Affected Iteration**: (none)
+- **Approving Human**: (none)
+- **Recorded At**: 2026-06-01T18:43:08Z
+- **Next Action**: none
+- **Rationale**: Delegated lifecycle routing was applied for role 'Reviewer'.
+
+- **Routing Evidence**: Reviewer | requested=claude | actual=copilot | model=(platform default) | status=fell-back | fallback=preferred agent 'claude' is not enabled
+
+## 2026-06-01T18:52:13Z — Boundary sync: specify
+
+- **Boundary Type**: specify
+- **Feature Ref**: 001-winui-eyes
+- **Iteration Number**: (none)
+- **Task ID**: (none)
+- **Auth Commit Hash**: 9f8e46072a252cb113b317cc076caf5b9382d600
+- **Recorded At**: 2026-06-01T18:52:13Z
+
+## 2026-06-01T18:54:24Z — Boundary sync warning: specify
+
+- **Boundary Type**: specify
+- **Latest Recorded Boundary**: specify
+- **Recorded At**: 2026-06-01T18:54:24Z
+- **Warning**: Expected next boundary 'clarify' but received 'specify'.
+
+## 2026-06-01T18:54:25Z — Boundary sync: specify
+
+- **Boundary Type**: specify
+- **Feature Ref**: 001-winui-eyes
+- **Iteration Number**: (none)
+- **Task ID**: (none)
+- **Auth Commit Hash**: 66989d96f564dabd6e0cda9ece3540f0a6c7f25a
+- **Recorded At**: 2026-06-01T18:54:24Z

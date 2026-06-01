@@ -1,0 +1,19 @@
+{
+  "schema": "v1",
+  "boundary_events": [
+    {
+      "commit": "9f8e46072a252cb113b317cc076caf5b9382d600",
+      "boundary": "specify",
+      "response_text": "",
+      "handoff_present": false,
+      "recorded_at": "2026-06-01T18:52:14Z"
+    },
+    {
+      "commit": "66989d96f564dabd6e0cda9ece3540f0a6c7f25a",
+      "boundary": "specify",
+      "response_text": "",
+      "handoff_present": false,
+      "recorded_at": "2026-06-01T18:54:25Z"
+    }
+  ]
+}
