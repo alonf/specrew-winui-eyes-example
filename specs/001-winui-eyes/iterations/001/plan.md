@@ -2,7 +2,7 @@
 
 **Schema**: v1
 **Spec**: [../../spec.md](../../spec.md)
-**Status**: executing
+**Status**: reviewing
 **Overall Verdict**: ready
 **Capacity**: 19.5/20 story_points
 **Started**: 2026-06-01
@@ -48,14 +48,14 @@
 | T006 | Create window, screen, and spawn request entities | FR-004, FR-005, FR-006, FR-007, FR-010 | Foundation | 0.5 | Implementer | `src/WinUIEyes.Core/Models/**` | done | copilot | copilot | pass |
 | T007 | Define pointer, display, randomness, and window-host seams | FR-002, FR-003, FR-004, FR-006, FR-007 | Foundation | 0.5 | Implementer | `src/WinUIEyes.Core/Services/**`, `src/WinUIEyes.Core/Coordination/**` | done | copilot | copilot | pass |
 | T008 | Implement the session registry and lifecycle coordination scaffold | FR-001, FR-004, FR-005, FR-010, FR-011 | Foundation | 1.0 | Implementer | `src/WinUIEyes.Core/Coordination/**` | done | copilot | copilot | pass |
-| T009 | Add Win32 pointer and WinUI display adapters | FR-002, FR-003, FR-006, FR-007 | Foundation | 0.5 | Implementer | `src/WinUIEyes.App/Interop/**` | done | copilot | copilot | pass |
+| T009 | Add Win32 pointer and WinUI display adapters | FR-002, FR-003, FR-006, FR-007 | Foundation | 0.5 | Implementer | `src/WinUIEyes.App/Interop/**` | needs-rework | copilot | copilot | needs-work |
 | T010 | Implement the app composition root and window factory registration | FR-001, FR-004, FR-005, FR-011 | Foundation | 1.0 | Implementer | `src/WinUIEyes.App/App.xaml.cs`, `src/WinUIEyes.App/Windows/**` | done | copilot | copilot | pass |
 | T011 | Add gaze-vector direction and edge-clamping unit tests | FR-002, FR-003, SC-001 | US1 | 0.5 | Implementer | `tests/WinUIEyes.Core.Tests/Geometry/**` | done | copilot | copilot | pass |
 | T012 | Add startup, fresh-session, and final-window-exit integration checks | FR-001, FR-008, FR-011, SC-004, SC-005 | US1 | 0.5 | Implementer | `tests/WinUIEyes.App.IntegrationTests/Startup/**` | done | copilot | copilot | pass |
 | T013 | Add pointer polling fan-out unit tests | FR-002, FR-003, SC-001 | US1 | 0.5 | Implementer | `tests/WinUIEyes.Core.Tests/Coordination/**` | done | copilot | copilot | pass |
 | T014 | Implement global-to-local gaze math and pupil-range clamping | FR-002, FR-003, SC-001 | US1 | 1.0 | Implementer | `src/WinUIEyes.Core/Geometry/**` | done | copilot | copilot | pass |
-| T015 | Implement pointer polling cadence and snapshot publishing | FR-002, FR-003, SC-001 | US1 | 1.0 | Implementer | `src/WinUIEyes.Core/Services/PointerPollingService.cs` | done | copilot | copilot | pass |
-| T016 | Implement pointer-driven presentation state | FR-002, FR-003, SC-001 | US1 | 0.5 | Implementer | `src/WinUIEyes.App/Views/**` | done | copilot | copilot | pass |
+| T015 | Implement pointer polling cadence and snapshot publishing | FR-002, FR-003, SC-001 | US1 | 1.0 | Implementer | `src/WinUIEyes.Core/Services/PointerPollingService.cs` | needs-rework | copilot | copilot | needs-work |
+| T016 | Implement pointer-driven presentation state | FR-002, FR-003, SC-001 | US1 | 0.5 | Implementer | `src/WinUIEyes.App/Views/**` | needs-rework | copilot | copilot | needs-work |
 | T017 | Build the minimal eyes-only window UI and gaze bindings | FR-002, FR-003, FR-009, SC-001 | US1 | 0.5 | Implementer | `src/WinUIEyes.App/Windows/EyesWindow.*` | done | copilot | copilot | pass |
 | T018 | Launch the initial eyes window and exit when the last window closes | FR-001, FR-008, FR-011, SC-004, SC-005 | US1 | 0.5 | Implementer | `src/WinUIEyes.App/App.xaml.cs`, `src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs` | done | copilot | copilot | pass |
 | T019 | Add exactly-one-spawn sequencing unit tests | FR-004, FR-005, SC-002 | US2 | 0.5 | Implementer | `tests/WinUIEyes.Core.Tests/Coordination/SpawnRequestCoordinatorTests.cs` | done | copilot | copilot | pass |
@@ -65,10 +65,10 @@
 | T023 | Create child-window hosting and registration flow | FR-004, FR-005, SC-002 | US2 | 0.5 | Implementer | `src/WinUIEyes.App/Windows/EyesWindowFactory.cs`, `src/WinUIEyes.App/App.xaml.cs` | done | copilot | copilot | pass |
 | T024 | Preserve pointer tracking after spawns and single-window closes | FR-005, FR-010, SC-002, SC-005 | US2 | 1.0 | Implementer | `src/WinUIEyes.App/Views/**`, `src/WinUIEyes.Core/Coordination/**` | done | copilot | copilot | pass |
 | T025 | Add multi-screen placement bounds and visibility unit tests | FR-006, FR-007, SC-003 | US3 | 0.5 | Implementer | `tests/WinUIEyes.Core.Tests/Services/WindowPlacementServiceTests.cs` | done | copilot | copilot | pass |
-| T026 | Add display-area work-area sampling integration checks | FR-006, FR-007, SC-003 | US3 | 0.5 | Implementer | `tests/WinUIEyes.App.IntegrationTests/Interop/**` | done | copilot | copilot | pass |
+| T026 | Add display-area work-area sampling integration checks | FR-006, FR-007, SC-003 | US3 | 0.5 | Implementer | `tests/WinUIEyes.App.IntegrationTests/Interop/**` | needs-rework | copilot | copilot | needs-work |
 | T027 | Implement deterministic random screen selection and visible-position resolution | FR-006, FR-007, SC-003 | US3 | 0.5 | Implementer | `src/WinUIEyes.Core/Services/WindowPlacementService.cs` | done | copilot | copilot | pass |
-| T028 | Refresh detected display work areas on each spawn | FR-006, FR-007, SC-003 | US3 | 0.5 | Implementer | `src/WinUIEyes.App/Interop/DisplayAreaProvider.cs`, `src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs` | done | copilot | copilot | pass |
-| T029 | Apply resolved spawn coordinates through AppWindow positioning | FR-006, FR-007, SC-003 | US3 | 0.5 | Implementer | `src/WinUIEyes.App/Windows/EyesWindowFactory.cs` | done | copilot | copilot | pass |
+| T028 | Refresh detected display work areas on each spawn | FR-006, FR-007, SC-003 | US3 | 0.5 | Implementer | `src/WinUIEyes.App/Interop/DisplayAreaProvider.cs`, `src/WinUIEyes.Core/Coordination/EyesSessionCoordinator.cs` | needs-rework | copilot | copilot | needs-work |
+| T029 | Apply resolved spawn coordinates through AppWindow positioning | FR-006, FR-007, SC-003 | US3 | 0.5 | Implementer | `src/WinUIEyes.App/Windows/EyesWindowFactory.cs` | needs-rework | copilot | copilot | needs-work |
 | T030 | Clamp edge-case and oversized placements to valid work-area bounds | FR-006, FR-007, SC-003 | US3 | 0.5 | Implementer | `src/WinUIEyes.Core/Services/WindowPlacementService.cs` | done | copilot | copilot | pass |
 | T031 | Add a manual smoke checklist for desktop validation | SC-001, SC-002, SC-003, SC-004, SC-005 | Polish | 0.5 | Implementer | `tests/WinUIEyes.App.IntegrationTests/Manual/**` | done | copilot | copilot | pass |
 | T032 | Update verification commands and deferred-scope guardrails | FR-009, SC-004, SC-005 | Polish | 0.5 | Implementer | `specs/001-winui-eyes/quickstart.md` | done | copilot | copilot | pass |
@@ -124,13 +124,13 @@ All required before-implement artifacts are present and verified. Implementation
 - Requirement scope: FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-008, FR-009, FR-010, FR-011
 - User stories represented in current scope: US1 (pointer tracking/session-only startup), US2 (click-to-spawn and selective close), US3 (random visible multi-screen placement)
 - Detailed planning is populated in the task table with per-task requirement refs, owner, effort, status, and agent routing.
-- Completed effort totals 19.5/20 story_points with T035 blocked pending manual desktop execution.
+- Completed effort totals 16.5/20 story_points with T009, T015, T016, T026, T028, T029 in needs-rework and T035 blocked pending manual desktop execution.
 
 ## Notes
 
 - Iteration plan now has full task decomposition with requirement traceability and effort estimates.
 - Every task row is traceable to at least one FR/SC and assigned to a baseline owner role.
-- Status remains "executing" at implementation boundary closeout; review artifacts are intentionally not started in this command.
+- Status is now "reviewing"; formal review found blocking runtime gaps in T009, T015, T016, T026, T028, T029, and T035.
 - Current plan fits the configured capacity exactly; any added scope should defer from the lowest-priority slices first (US3, then polish work that does not alter requirement coverage).
 - Quality artifacts have been generated and are ready for reviewer validation during the review phase.
 - Implementation is complete for T001-T034. T035 remains blocked pending manual interactive desktop smoke execution outside this CLI environment.
