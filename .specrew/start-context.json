@@ -1,0 +1,288 @@
+{
+  "schema": "v2",
+  "mode": "intake-or-resume",
+  "feature_request": "",
+  "feature_path": "C:\\Temp\\SpecrewTrials\\30beta6\\specs\\001-winui-eyes",
+  "agent": "Squad",
+  "approval_mode": "allow-all",
+  "launch_mode": "same-window",
+  "copilot_autopilot": false,
+  "project_state": {
+    "state": "greenfield-new",
+    "detected_entries": [
+      ".agents",
+      ".claude",
+      ".cursor",
+      ".vscode",
+      ".markdownlint.json"
+    ],
+    "has_brownfield_indicators": false,
+    "has_specs_directory": false,
+    "spec_directories": []
+  },
+  "brownfield_discovery": null,
+  "delivery_guidance": {
+    "specialist_hints": [],
+    "same_specialty_pair_hints": [],
+    "parallelism_signals": [],
+    "routing_guardrails": [],
+    "quality_attributes": [
+      {
+        "name": "Maintainability & Testability",
+        "reason": "Every feature should stay reviewable, modular, and covered by meaningful verification rather than only compiling or passing a happy-path test.",
+        "validation_focus": "Keep responsibilities clear, avoid speculative complexity, and explain how tests exercise the requirement-critical paths."
+      }
+    ],
+    "semantics_watchouts": []
+  },
+  "team_roster": {
+    "team_path": "C:\\Temp\\SpecrewTrials\\30beta6\\.squad\\team.md",
+    "mode": "specrew-managed",
+    "team_status_configured": true,
+    "baseline_roles": [
+      {
+        "role": "Spec Steward",
+        "charter": "`.squad/agents/spec-steward/charter.md`",
+        "status": "baseline",
+        "type": "baseline"
+      },
+      {
+        "role": "Planner",
+        "charter": "`.squad/agents/planner/charter.md`",
+        "status": "baseline",
+        "type": "baseline"
+      },
+      {
+        "role": "Implementer",
+        "charter": "`.squad/agents/implementer/charter.md`",
+        "status": "baseline",
+        "type": "baseline"
+      },
+      {
+        "role": "Reviewer",
+        "charter": "`.squad/agents/reviewer/charter.md`",
+        "status": "baseline",
+        "type": "baseline"
+      },
+      {
+        "role": "Retro Facilitator",
+        "charter": "`.squad/agents/retro-facilitator/charter.md`",
+        "status": "baseline",
+        "type": "baseline"
+      }
+    ],
+    "supplemental_members": []
+  },
+  "delegated_routing": {
+    "enabled_agents": [
+      "copilot"
+    ],
+    "independent_oversight_active": false,
+    "roles": {
+      "Implementer": {
+        "role": "Implementer",
+        "requested_agent": "copilot",
+        "effective_agent": "copilot",
+        "delegated": false,
+        "access_path": "copilot_default",
+        "fallback_reason": null
+      },
+      "Spec Steward": {
+        "role": "Spec Steward",
+        "requested_agent": "codex",
+        "effective_agent": "copilot",
+        "delegated": false,
+        "access_path": "copilot_default",
+        "fallback_reason": "preferred agent 'codex' is not enabled"
+      },
+      "Planner": {
+        "role": "Planner",
+        "requested_agent": "claude",
+        "effective_agent": "copilot",
+        "delegated": false,
+        "access_path": "copilot_default",
+        "fallback_reason": "preferred agent 'claude' is not enabled"
+      },
+      "Reviewer": {
+        "role": "Reviewer",
+        "requested_agent": "claude",
+        "effective_agent": "copilot",
+        "delegated": false,
+        "access_path": "copilot_default",
+        "fallback_reason": "preferred agent 'claude' is not enabled"
+      },
+      "Retro Facilitator": {
+        "role": "Retro Facilitator",
+        "requested_agent": "copilot",
+        "effective_agent": "copilot",
+        "delegated": false,
+        "access_path": "copilot_default",
+        "fallback_reason": null
+      }
+    },
+    "fallback_events": [
+      {
+        "role": "Spec Steward",
+        "requested_agent": "codex",
+        "actual_agent": "copilot",
+        "reason": "preferred agent 'codex' is not enabled"
+      },
+      {
+        "role": "Planner",
+        "requested_agent": "claude",
+        "actual_agent": "copilot",
+        "reason": "preferred agent 'claude' is not enabled"
+      },
+      {
+        "role": "Reviewer",
+        "requested_agent": "claude",
+        "actual_agent": "copilot",
+        "reason": "preferred agent 'claude' is not enabled"
+      }
+    ]
+  },
+  "delegated_routing_evidence": {
+    "ledger_path": ".squad\\decisions.md",
+    "required_fields": [
+      "role_or_work_item",
+      "requested_agent",
+      "actual_agent",
+      "model_id",
+      "status",
+      "fallback_reason"
+    ]
+  },
+  "session_state": {
+    "active": true,
+    "boundary_type": "tasks",
+    "feature_ref": "001-winui-eyes",
+    "feature_path": "C:\\Temp\\SpecrewTrials\\30beta6\\specs\\001-winui-eyes",
+    "iteration_number": "001",
+    "task_id": null,
+    "auth_commit_hash": "69ccc9b8bc512465b6f8c96bb10541d7a91a7d4d",
+    "recorded_at": "2026-06-01T21:08:14Z"
+  },
+  "recovery_session": null,
+  "squad_model_overrides": {},
+  "prompt_path": "C:\\Temp\\SpecrewTrials\\30beta6\\.specrew\\last-start-prompt.md",
+  "summary_path": "C:\\Temp\\SpecrewTrials\\30beta6\\.specrew\\start-summary.md",
+  "generated_at_utc": "2026-06-01T21:08:14Z",
+  "specrew_version": "0.30.0-beta6",
+  "selected_host": "copilot",
+  "available_hosts": {
+    "claude": true,
+    "cursor": true,
+    "codex": true,
+    "copilot": true,
+    "antigravity": true
+  },
+  "crew_runtime_status": "squad-runtime",
+  "runtime_class": "Squad",
+  "host_resolution": "flag",
+  "user_profile": {
+    "kind": "current-user-crew-interaction-profile",
+    "scope": "current-user-runtime-guidance",
+    "shared_project_truth": false,
+    "application": "soft collaboration guidance for all agents; hard-applied only in /speckit.specify",
+    "guidance": "Higher settings: ask concise expert-level questions and assume the current user decides. Lower or auto settings: explain more, recommend defaults, and surface transparent auto-decisions. These are the current user's collaboration settings, not Specrew's internal persona lenses.",
+    "profile_path": "C:\\Users\\alon.HOME\\.specrew\\user-profile.yml",
+    "schema_version": "1.0",
+    "created_at": "2026-05-30T12:24:59.7367068+03:00",
+    "updated_at": "2026-05-30T12:24:59.7367068+03:00",
+    "decision_areas": {
+      "Product Strategy": {
+        "expertise_key": "product_management",
+        "persona_lens_id": "product-manager",
+        "setting": 8
+      },
+      "UX/UI Design": {
+        "expertise_key": "ui_ux",
+        "persona_lens_id": "ux-ui-specialist",
+        "setting": 7
+      },
+      "Software Architecture": {
+        "expertise_key": "software_architecture",
+        "persona_lens_id": "architect",
+        "setting": 10
+      },
+      "AI Delivery Planning": {
+        "expertise_key": "ai_research_project_management",
+        "persona_lens_id": "ai-researcher-project-manager",
+        "setting": 7
+      }
+    },
+    "expertise_dials": {
+      "architect": 10,
+      "ux-ui-specialist": 7,
+      "product-manager": 8,
+      "ai-researcher-project-manager": 7
+    }
+  },
+  "boundary_enforcement": {
+    "enabled": true,
+    "last_authorized_boundary": "before-implement",
+    "pending_next_boundary": null,
+    "policy_classes": {
+      "specify": "human-judgment-required",
+      "clarify": "human-judgment-required",
+      "plan": "human-judgment-required",
+      "tasks": "human-judgment-required",
+      "before-implement": "human-judgment-required",
+      "review-signoff": "human-judgment-required",
+      "retro": "human-judgment-required",
+      "iteration-closeout": "human-judgment-required",
+      "feature-closeout": "human-judgment-required"
+    },
+    "verdict_history": [
+      {
+        "from_boundary": "specify",
+        "to_boundary": "specify",
+        "verdict_text": "approved for specify",
+        "authorizing_human": "Alon Fliess",
+        "recorded_at": "2026-06-01T18:52:13Z",
+        "auth_commit_hash": "9f8e46072a252cb113b317cc076caf5b9382d600"
+      },
+      {
+        "from_boundary": "specify",
+        "to_boundary": "clarify",
+        "verdict_text": "approved for clarify",
+        "authorizing_human": "Alon",
+        "recorded_at": "2026-06-01T19:04:10Z",
+        "auth_commit_hash": "25aec0ad109479fe2603978c321a0dcda23e8faf"
+      },
+      {
+        "from_boundary": "clarify",
+        "to_boundary": "plan",
+        "verdict_text": "approved for plan",
+        "authorizing_human": "Alon",
+        "recorded_at": "2026-06-01T18:43:24Z",
+        "auth_commit_hash": "1d5db37b5f502e580b10afa1662cfc1658afecdd"
+      },
+      {
+        "from_boundary": "plan",
+        "to_boundary": "tasks",
+        "verdict_text": "approved for tasks",
+        "authorizing_human": "Alon",
+        "recorded_at": "2026-06-01T20:54:16Z",
+        "auth_commit_hash": "69ccc9b8bc512465b6f8c96bb10541d7a91a7d4d"
+      },
+      {
+        "from_boundary": "plan",
+        "to_boundary": "tasks",
+        "verdict_text": "approved for tasks",
+        "authorizing_human": "Scribe",
+        "recorded_at": "2026-06-01T21:08:15Z",
+        "auth_commit_hash": "69ccc9b8bc512465b6f8c96bb10541d7a91a7d4d"
+      },
+      {
+        "from_boundary": "tasks",
+        "to_boundary": "before-implement",
+        "verdict_text": "approved for before-implement",
+        "authorizing_human": "Alon",
+        "recorded_at": "2026-06-01T23:54:16.606+03:00",
+        "auth_commit_hash": "1a48fc86969738f423cfec73643fe871ad74a30f"
+      }
+    ],
+    "bypass_history": []
+  }
+}
