@@ -239,3 +239,16 @@ No decisions recorded yet.
 - **Task ID**: (none)
 - **Auth Commit Hash**: 69ccc9b8bc512465b6f8c96bb10541d7a91a7d4d
 - **Recorded At**: 2026-06-01T21:08:14Z
+
+## 2026-06-01T23:54:16Z — Repair: .NET 10 Constraint Mismatch
+
+- **Work Item**: Feature 001 (WinUI Eyes) lifecycle artifact alignment
+- **Context**: Planning artifacts generated for .NET 8 LTS but user explicitly directed .NET 10 usage
+- **Scope**: Narrow targeted repair to version references only—no requirement changes
+- **Changes Made**:
+  1. spec.md: Added .NET 10 explicit constraint to Assumptions section
+  2. plan.md: Updated language/version statement from ".NET 8 LTS" to ".NET 10"
+  3. tasks.md: Updated T004 task title from ".NET 8" to ".NET 10"
+  4. iterations/001/plan.md: Updated T004 row from ".NET 8" to ".NET 10"
+- **Rationale**: Preserves alignment between user intent and artifact documentation without modifying requirement scope or traceability
+- **Boundary Status**: Feature remains in planning/review phase; repair occurred before implementation authorization

@@ -232,3 +232,40 @@ Feature 001 planning artifacts created through speckit-plan formal phase, comple
 - Cross-agent notification: Scribe documented the boundary transition
 
 **Pattern Applied**: Plan boundary completion creates comprehensive artifact set (plan.md, research.md, data-model.md, quickstart.md, iteration-scoped plan.md) that fully equips the implementer with design intent, technical context, and execution structure. Spec steward verification confirms all planning surfaces are synchronized and ready for hardening-gate review before implementation authorization.
+
+### 2026-06-01T23:54:16Z — WinUI Eyes Feature 001 Post-Task-Generation Platform Constraint Repair
+
+Feature 001 post-task-generation repair addressed .NET version constraint mismatch discovered after task decomposition. Key work completed:
+
+**Problem Identified**:
+
+- Feature spec.md did not explicitly record the user-directed .NET 10 requirement
+- Planning and task-generation artifacts defaulted to .NET 8 LTS (planning precedent)
+- Task table and plan.md language referenced .NET 8 instead of user intent (.NET 10)
+
+**Repair Actions**:
+
+1. `specs/001-winui-eyes/spec.md`: Added explicit .NET 10 constraint to Assumptions section as authoritative platform requirement
+2. `specs/001-winui-eyes/plan.md`: Updated language/version statement from ".NET 8 LTS" to ".NET 10"
+3. `specs/001-winui-eyes/tasks.md`: Updated T004 task title from "Add shared .NET 8 compiler..." to "Add shared .NET 10 compiler..."
+4. `specs/001-winui-eyes/iterations/001/plan.md`: Updated T004 row version reference from ".NET 8" to ".NET 10"
+
+**Scope Discipline**:
+
+- Narrow surgical repair focused on version references only
+- All task-to-requirement traceability preserved (no effort impact)
+- No requirement scope changes; FR/SC count and content unchanged
+- Feature remains in planning/review phase (pre-implementation)
+- Validation confirmed zero new drift or governance issues introduced
+
+**Commit Produced**:
+- f6c44c1887b0ca81437063f5f80f6b3264a36301 (repair: align planning artifacts to .NET 10 user intent)
+
+**Boundary State**:
+- Planning phase remains in review → implementation-auth phase
+- Tasks boundary completed with corrected platform assumptions
+- Feature ready for hardening-gate authorization and implementation-auth approval
+- Decision records synchronized in `.squad/decisions.md`
+- Team orchestration log created (2026-06-01T23:54:16-tasks-boundary-and-dotnet10-repair.md)
+
+**Pattern Applied**: When explicit user intent diverges from planning-phase artifact assumptions (platform version, technology stack), perform a focused post-generation repair pass before implementation authorization. Update all artifact locations carrying the assumption (spec authority, plan language, task titles, iteration-scoped plan). Preserve traceability, effort, and requirement scope; do not re-plan or redistribute effort. Record repair decision and rationale in decisions.md to prevent misdiagnosis of the change as an untracked divergence.
