@@ -149,14 +149,14 @@
     ]
   },
   "session_state": {
-    "active": true,
-    "boundary_type": "iteration-closeout",
+    "active": false,
+    "boundary_type": "feature-closeout",
     "feature_ref": "001-winui-eyes",
     "feature_path": "C:\\Temp\\SpecrewTrials\\30beta6\\specs\\001-winui-eyes",
-    "iteration_number": "001",
+    "iteration_number": "",
     "task_id": null,
-    "auth_commit_hash": "369358b71d1ff2b79da26198ece102134b0094de",
-    "recorded_at": "2026-06-01T23:59:40Z"
+    "auth_commit_hash": "233e1bc8bd5b5c0cf97e1c412f48cf78673d9ff9",
+    "recorded_at": "2026-06-02T00:03:55Z"
   },
   "recovery_session": null,
   "squad_model_overrides": {
@@ -166,7 +166,7 @@
   },
   "prompt_path": "C:\\Temp\\SpecrewTrials\\30beta6\\.specrew\\last-start-prompt.md",
   "summary_path": "C:\\Temp\\SpecrewTrials\\30beta6\\.specrew\\start-summary.md",
-  "generated_at_utc": "2026-06-01T23:59:40Z",
+  "generated_at_utc": "2026-06-02T00:03:55Z",
   "specrew_version": "0.30.0",
   "selected_host": "claude",
   "available_hosts": {
@@ -220,7 +220,7 @@
   },
   "boundary_enforcement": {
     "enabled": true,
-    "last_authorized_boundary": "iteration-closeout",
+    "last_authorized_boundary": "feature-closeout",
     "pending_next_boundary": null,
     "policy_classes": {
       "specify": "human-judgment-required",
@@ -305,6 +305,14 @@
         "authorizing_human": "Scribe",
         "recorded_at": "2026-06-01T23:59:40Z",
         "auth_commit_hash": "369358b71d1ff2b79da26198ece102134b0094de"
+      },
+      {
+        "from_boundary": "iteration-closeout",
+        "to_boundary": "feature-closeout",
+        "verdict_text": "approved for feature-closeout",
+        "authorizing_human": "Scribe",
+        "recorded_at": "2026-06-02T00:03:56Z",
+        "auth_commit_hash": "233e1bc8bd5b5c0cf97e1c412f48cf78673d9ff9"
       }
     ],
     "bypass_history": []
