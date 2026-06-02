@@ -497,3 +497,12 @@ No decisions recorded yet.
 - **Task ID**: (none)
 - **Auth Commit Hash**: 69a930a1a38bc5db8dc9b965cb30895ad5f6f890
 - **Recorded At**: 2026-06-01T23:57:26Z
+
+## 2026-06-01T23:59:41Z — Boundary sync: iteration-closeout
+
+- **Boundary Type**: iteration-closeout
+- **Feature Ref**: 001-winui-eyes
+- **Iteration Number**: 001
+- **Task ID**: (none)
+- **Auth Commit Hash**: 369358b71d1ff2b79da26198ece102134b0094de
+- **Recorded At**: 2026-06-01T23:59:40Z
